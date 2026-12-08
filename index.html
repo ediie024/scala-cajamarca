@@ -61,11 +61,13 @@
 
       <a class="boton boton--pequeno boton--contorno cabecera__whatsapp" data-whatsapp href="https://wa.me/51976851811" target="_blank" rel="noopener">WhatsApp</a>
     </div>
+    <span class="cabecera__progreso" aria-hidden="true"></span>
   </header>
 
   <main id="contenido">
     <!-- Portada -->
     <section class="portada" id="inicio" aria-labelledby="titulo-portada">
+      <div class="portada__luz" aria-hidden="true"></div>
       <div class="contenedor portada__composicion" data-portada>
       <!-- logo-animado -->
       <div class="logo-animado" role="img" aria-label="Scala, Grupo Musical">
@@ -102,7 +104,7 @@
         <div class="portada__texto">
           <h1 id="titulo-portada">Música para sus eucaristías y celebraciones</h1>
           <p class="portada__subtitulo">para voces, cuerdas y vientos</p>
-          <p class="portada__intro">Somos un ensamble de cámara de Cajamarca. Interpretamos música clásica y diversos estilos en misas, matrimonios, recepciones y conciertos.</p>
+          <p class="portada__intro">Somos un ensamble de cámara de Cajamarca dirigido por Pepe Collantes. Interpretamos música clásica, sacra y de otros estilos, elegida para cada momento de su misa, matrimonio, recepción o concierto.</p>
           <div class="portada__acciones">
             <a class="boton boton--oro" href="#presupuesto">Calcular mi presupuesto</a>
             <a class="boton boton--contorno" data-whatsapp href="https://wa.me/51976851811" target="_blank" rel="noopener">Escribir por WhatsApp</a>
@@ -110,17 +112,40 @@
         </div>
       </div>
 
+      <!-- Pentagrama de cuerdas: vibra al pasar el cursor (o al tocarlo) -->
       <div class="pentagrama-portada" aria-hidden="true">
-        <span class="pentagrama-portada__linea" style="--n:0"></span>
-        <span class="pentagrama-portada__linea" style="--n:1"></span>
-        <span class="pentagrama-portada__linea" style="--n:2"></span>
-        <span class="pentagrama-portada__linea" style="--n:3"></span>
-        <span class="pentagrama-portada__linea" style="--n:4"></span>
-        <span class="pentagrama-portada__compas" style="left:25%"></span>
-        <span class="pentagrama-portada__compas" style="left:50%"></span>
-        <span class="pentagrama-portada__compas" style="left:75%"></span>
+        <svg class="pentagrama-portada__svg" viewBox="0 -12 1000 65" preserveAspectRatio="none" focusable="false" data-cuerdas>
+          <path class="cuerda" pathLength="1" style="--n:0" d="M0 0.5H1000"/>
+          <path class="cuerda" pathLength="1" style="--n:1" d="M0 10.5H1000"/>
+          <path class="cuerda" pathLength="1" style="--n:2" d="M0 20.5H1000"/>
+          <path class="cuerda" pathLength="1" style="--n:3" d="M0 30.5H1000"/>
+          <path class="cuerda" pathLength="1" style="--n:4" d="M0 40.5H1000"/>
+          <path class="compas" pathLength="1" style="--n:0" d="M250 0.5V40.5"/>
+          <path class="compas" pathLength="1" style="--n:1" d="M500 0.5V40.5"/>
+          <path class="compas" pathLength="1" style="--n:2" d="M750 0.5V40.5"/>
+        </svg>
       </div>
     </section>
+
+    <!-- Cinta de celebraciones (decorativa: el mismo contenido está en Servicios) -->
+    <div class="cinta" aria-hidden="true">
+      <div class="cinta__pista" data-cinta>
+        <ul class="cinta__grupo">
+          <li>Matrimonios</li>
+          <li>Bautizos</li>
+          <li>Primera comunión</li>
+          <li>Honras</li>
+          <li>Confirmaciones</li>
+          <li>Fiestas patronales</li>
+          <li>Aniversarios de bodas</li>
+          <li>Novenas</li>
+          <li>Recepciones</li>
+          <li>Pedidas de mano</li>
+          <li>Recitales</li>
+          <li>Conciertos</li>
+        </ul>
+      </div>
+    </div>
 
     <!-- Servicios -->
     <section class="seccion seccion--porcelana" id="servicios" aria-labelledby="titulo-servicios">

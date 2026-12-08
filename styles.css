@@ -25,6 +25,18 @@
 
   --alto-cabecera: 4.25rem;
   --ancho: 72rem;
+
+  /* Movimiento: tres curvas para todo el sitio */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* entradas y respuestas */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* trazos y desplazamientos en pantalla */
+  --ease-rebote: cubic-bezier(0.3, 1.5, 0.5, 1);     /* cabezas de nota que caen en su línea */
+}
+
+/* El color de las notas de la calculadora se anima (destello dorado al sonar) */
+@property --tono {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #233160;
 }
 
 /* --- Base ---------------------------------------------------------------- */
@@ -131,7 +143,27 @@ input {
   border: 1px solid transparent;
   border-radius: 2px;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 160ms var(--ease-out);
+}
+
+/* Respuesta al presionar: todo lo que se toca se hunde un poco */
+.boton:active,
+.formaciones button:active,
+.contador button:active:not(:disabled),
+.opcion:active {
+  transform: scale(0.97);
+}
+
+.chip:active span {
+  transform: scale(0.96);
+}
+
+label.fila__cuerpo:active {
+  transform: scale(0.992);
 }
 
 .boton--oro {
@@ -222,6 +254,57 @@ input {
   display: none;
 }
 
+/* Sección actual: una copia del menú en blanco y oro, recortada sobre el enlace activo.
+   Texto y subrayado cambian juntos porque es un solo recorte que se desplaza. */
+.navegacion {
+  position: relative;
+}
+
+.navegacion__activa {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  clip-path: inset(-14px 100% -14px 0);
+  transition:
+    clip-path 260ms var(--ease-in-out),
+    opacity 200ms ease;
+}
+
+.navegacion__activa.is-visible {
+  opacity: 1;
+}
+
+.navegacion__activa a {
+  color: #fff;
+  border-bottom-color: var(--oro-claro);
+}
+
+/* Progreso de lectura: un cabezal dorado bajo la cabecera */
+.cabecera__progreso {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--oro-oscuro), var(--oro-claro));
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .cabecera__progreso {
+    animation: progreso linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes progreso {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 /* --- Portada ------------------------------------------------------------- */
 
 /* Composición centrada, como la portada de una partitura: la cinta cuelga
@@ -233,7 +316,7 @@ input {
   color: #fff;
   text-align: center;
   min-height: calc(100svh - var(--alto-cabecera));
-  padding: 0 0 clamp(6.5rem, 10vw, 8.5rem);
+  padding: 0 0 clamp(7.25rem, 10vw, 8rem);
 }
 
 .portada__composicion {
@@ -248,7 +331,6 @@ input {
   align-items: center;
   max-width: 46rem;
   margin-top: clamp(1.75rem, 4.5vh, 3rem);
-  transform: translateY(calc(var(--desplazamiento, 0) * 40px));
 }
 
 .portada h1 {
@@ -284,7 +366,7 @@ input {
 
 /* El texto entra cuando el logo ya está casi completo */
 .portada__texto > * {
-  animation: subir 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: subir 1s var(--ease-out) both;
   animation-delay: 1.7s;
 }
 
@@ -298,8 +380,6 @@ input {
   display: flex;
   flex-direction: column;
   align-items: center;
-  transform: translateY(calc(var(--desplazamiento, 0) * 90px));
-  opacity: calc(1 - var(--desplazamiento, 0) * 0.75);
 }
 
 .logo-animado svg {
@@ -339,7 +419,7 @@ input {
 /* 1. La cinta: se dibuja su contorno y luego se llena */
 .logo-animado__cinta .trazo {
   animation:
-    dibujar 1.35s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+    dibujar 1.35s var(--ease-in-out) forwards,
     apagar 0.7s ease forwards;
   animation-delay: calc(0.15s + var(--i) * 60ms), 1.45s;
 }
@@ -352,7 +432,7 @@ input {
 /* 2. La floritura se despliega */
 .floritura .trazo {
   animation:
-    dibujar 1.4s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+    dibujar 1.4s var(--ease-in-out) forwards,
     apagar 0.7s ease forwards;
   animation-delay: calc(0.45s + var(--i) * 90ms), 1.85s;
 }
@@ -366,21 +446,21 @@ input {
 .logo-animado .letra {
   opacity: 0;
   transform: translateY(28px);
-  animation: letra-sube 1.05s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation: letra-sube 1.05s var(--ease-out) forwards;
   animation-delay: calc(0.95s + var(--i) * 95ms);
 }
 
 /* 4. "Grupo Musical" se escribe de izquierda a derecha */
 .grupo .trazo {
   animation:
-    dibujar 0.9s cubic-bezier(0.45, 0, 0.25, 1) forwards,
+    dibujar 0.9s var(--ease-in-out) forwards,
     apagar 0.6s ease forwards;
   animation-delay: calc(1.45s + var(--i) * 70ms), 2.75s;
 }
 
 .grupo .relleno {
   clip-path: inset(-10% 100% -10% 0);
-  animation: escribir 1.15s cubic-bezier(0.45, 0, 0.25, 1) forwards 2s;
+  animation: escribir 1.15s var(--ease-in-out) forwards 2s;
 }
 
 /* 5. Un destello dorado recorre "Scala" al final */
@@ -390,7 +470,7 @@ input {
 
 .brillo__banda {
   opacity: 0;
-  animation: destello 1.5s cubic-bezier(0.45, 0, 0.25, 1) forwards 3s;
+  animation: destello 1.5s var(--ease-in-out) forwards 3s;
 }
 
 /* Pentagrama que cruza la parte baja de la portada */
@@ -398,35 +478,126 @@ input {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: clamp(2.5rem, 5vw, 3.75rem);
+  bottom: clamp(2rem, 3.5vw, 2.75rem);
   height: 41px;
 }
 
-.pentagrama-portada__linea {
+/* El SVG sobresale 12px arriba y abajo para que las cuerdas puedan vibrar */
+.pentagrama-portada__svg {
   position: absolute;
   left: 0;
-  right: 0;
-  top: calc(var(--n) * 10px);
-  height: 1px;
-  background: rgba(217, 191, 140, 0.4);
-  transform-origin: left center;
-  animation: trazar 1.8s cubic-bezier(0.65, 0.05, 0.25, 1) both;
+  top: -12px;
+  width: 100%;
+  height: 65px;
+  overflow: visible;
+}
+
+.cuerda,
+.compas {
+  fill: none;
+  stroke: var(--oro-claro);
+  stroke-opacity: 0.4;
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.cuerda {
+  animation: dibujar 1.8s var(--ease-in-out) forwards;
   animation-delay: calc(var(--n) * 90ms + 0.3s);
 }
 
-.pentagrama-portada__compas {
-  position: absolute;
-  top: 0;
-  width: 1px;
-  height: 41px;
-  background: rgba(217, 191, 140, 0.4);
-  transform-origin: top center;
-  animation: trazar-vertical 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+.compas {
+  animation: dibujar 0.7s var(--ease-out) forwards;
+  animation-delay: calc(1.3s + var(--n) * 150ms);
 }
 
-.pentagrama-portada__compas:nth-of-type(6) { animation-delay: 1.3s; }
-.pentagrama-portada__compas:nth-of-type(7) { animation-delay: 1.45s; }
-.pentagrama-portada__compas:nth-of-type(8) { animation-delay: 1.6s; }
+/* Luz que sigue al cursor sobre el azul de la portada (fija en pantallas táctiles) */
+.portada__luz {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: 60rem;
+  height: 60rem;
+  margin: -30rem 0 0 -30rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(136, 158, 224, 0.26), rgba(136, 158, 224, 0.08) 55%, transparent);
+  pointer-events: none;
+}
+
+.portada__composicion {
+  position: relative;
+}
+
+/* Título: cada palabra sube desde detrás de una máscara */
+.portada h1.dividido {
+  animation: none;
+}
+
+.palabra {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0 0.04em 0.14em;
+  margin: 0 -0.04em -0.14em;
+  vertical-align: top;
+}
+
+.palabra > span {
+  display: inline-block;
+  transform: translateY(115%);
+  animation: palabra-sube 1.1s var(--ease-out) forwards;
+  animation-delay: calc(1.55s + var(--p) * 70ms);
+}
+
+@keyframes palabra-sube {
+  to { transform: none; }
+}
+
+/* --- Cinta de celebraciones ----------------------------------------------- */
+
+.cinta {
+  overflow: hidden;
+  background: var(--papel);
+  border-bottom: 1px solid var(--linea-tenue);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.cinta__pista {
+  display: flex;
+  width: max-content;
+}
+
+.cinta__grupo {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: clamp(1rem, 2vw, 1.35rem) 0;
+  list-style: none;
+}
+
+.cinta__grupo li {
+  display: flex;
+  align-items: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.4rem, 1.05rem + 1.25vw, 2.2rem);
+  line-height: 1.2;
+  color: var(--azul);
+  white-space: nowrap;
+}
+
+/* Separador: una cabeza de nota dorada */
+.cinta__grupo li::after {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.41rem;
+  margin-inline: clamp(1.25rem, 2.6vw, 2.4rem);
+  border-radius: 50%;
+  background: var(--oro);
+  transform: rotate(-22deg);
+}
 
 @keyframes dibujar {
   to { stroke-dashoffset: 0; }
@@ -449,16 +620,6 @@ input {
   20% { opacity: 1; }
   80% { opacity: 1; }
   100% { opacity: 0; transform: translateX(900px); }
-}
-
-@keyframes trazar {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-@keyframes trazar-vertical {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
 }
 
 @keyframes aparecer {
@@ -758,7 +919,11 @@ input {
   border: 1px solid var(--linea);
   border-radius: 999px;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 160ms var(--ease-out);
 }
 
 .chip:hover span {
@@ -816,6 +981,7 @@ input {
   line-height: 1;
   color: var(--azul);
   cursor: pointer;
+  transition: background-color 0.15s ease, transform 160ms var(--ease-out);
 }
 
 .contador button:hover:not(:disabled) {
@@ -859,7 +1025,10 @@ input {
   border: 1px solid transparent;
   border-radius: 2px;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 160ms var(--ease-out);
 }
 
 .formaciones button:hover {
@@ -935,7 +1104,7 @@ input {
   gap: 1rem;
   padding: 0.2rem 0.75rem;
   border-radius: 3px;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 160ms var(--ease-out);
 }
 
 label.fila__cuerpo {
@@ -948,6 +1117,7 @@ label.fila__cuerpo:hover {
 
 .fila.is-activa .fila__cuerpo {
   background: var(--niebla);
+  transition-delay: var(--retardo, 0ms), 0ms;
 }
 
 .fila__check:focus-visible + .fila__cuerpo {
@@ -990,6 +1160,7 @@ label.fila__cuerpo:hover {
 
 .fila.is-activa .fila__indicador {
   background: var(--azul);
+  transition-delay: var(--retardo, 0ms);
 }
 
 .fila__precio {
@@ -1003,6 +1174,10 @@ label.fila__cuerpo:hover {
 .fila__precio small {
   display: block;
   font-size: 0.78rem;
+}
+
+.fila__precio [data-precio] {
+  display: block;
 }
 
 .fila.is-activa .fila__precio {
@@ -1031,6 +1206,7 @@ label.fila__cuerpo:hover {
   right: 0;
   top: 16px;
   height: 33px;
+  overflow: hidden;
   background: repeating-linear-gradient(to bottom, var(--linea) 0 1px, transparent 1px 8px);
   opacity: 0.5;
   transition: opacity 0.3s ease;
@@ -1038,6 +1214,28 @@ label.fila__cuerpo:hover {
 
 .fila.is-activa .pentagrama__lineas {
   opacity: 1;
+}
+
+/* Cabezal de lectura: una línea dorada con estela que recorre el pentagrama al elegir
+   el instrumento. Cada nota aparece (y destella) justo cuando el cabezal pasa por ella. */
+.pentagrama__lineas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, var(--oro) 0 1.5px, rgba(184, 149, 90, 0.2) 1.5px, transparent 72px);
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.fila.is-activa .pentagrama__lineas::after {
+  animation: cabezal 640ms linear both;
+  animation-delay: var(--retardo, 0ms);
+}
+
+@keyframes cabezal {
+  0% { transform: translateX(-100%); opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateX(0); opacity: 0; }
 }
 
 .pentagrama::after {
@@ -1062,13 +1260,20 @@ label.fila__cuerpo:hover {
 
 .fila.is-activa .nota {
   opacity: 1;
-  animation: nota-entra 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--i) * 45ms);
+  animation:
+    nota-entra 0.42s var(--ease-out) both,
+    nota-suena 0.9s ease-out both;
+  animation-delay: calc(var(--retardo, 0ms) + var(--t) * 640ms);
 }
 
 @keyframes nota-entra {
   from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: none; }
+}
+
+@keyframes nota-suena {
+  0%, 25% { --tono: #b8955a; }
+  100% { --tono: #233160; }
 }
 
 .cabeza {
@@ -1078,19 +1283,19 @@ label.fila__cuerpo:hover {
   height: 7.6px;
   margin-top: -3.8px;
   border-radius: 50%;
-  background: var(--azul);
+  background: var(--tono);
   transform: rotate(-22deg);
 }
 
 .cabeza--blanca {
   background: transparent;
-  box-shadow: inset 0 0 0 1.7px var(--azul);
+  box-shadow: inset 0 0 0 1.7px var(--tono);
 }
 
 .plica {
   position: absolute;
   width: 1.2px;
-  background: var(--azul);
+  background: var(--tono);
 }
 
 .plica--arriba {
@@ -1201,6 +1406,7 @@ label.fila__cuerpo:hover {
   padding: 0.55rem 1rem 0.55rem 0.8rem;
   border: 1px solid var(--linea);
   border-radius: 2px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 160ms var(--ease-out);
 }
 
 .opcion:has(input:checked) {
@@ -1558,8 +1764,8 @@ label.fila__cuerpo:hover {
 .js [data-revelar] {
   transition:
     opacity 0.9s ease,
-    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1),
-    clip-path 1.2s cubic-bezier(0.77, 0, 0.18, 1);
+    transform 1s var(--ease-out),
+    clip-path 1.2s var(--ease-in-out);
   transition-delay: var(--retraso, 0s);
 }
 
@@ -1593,7 +1799,7 @@ label.fila__cuerpo:hover {
 .js [data-escalonar] > * {
   transition:
     opacity 0.7s ease,
-    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform 0.9s var(--ease-out);
   transition-delay: calc(var(--retraso, 0s) + var(--n, 0) * 75ms + 0.1s);
 }
 
@@ -1605,7 +1811,7 @@ label.fila__cuerpo:hover {
 
 /* Servicios: las cabezas de nota caen sobre su línea, que se traza */
 .js .servicio__lista li::before {
-  transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+  transition: transform 0.6s var(--ease-rebote);
   transition-delay: calc(var(--n, 0) * 75ms + 0.35s);
 }
 
@@ -1614,7 +1820,7 @@ label.fila__cuerpo:hover {
 }
 
 .js .servicio__lista li::after {
-  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform 1s var(--ease-in-out);
   transition-delay: calc(var(--n, 0) * 75ms + 0.15s);
 }
 
@@ -1623,7 +1829,7 @@ label.fila__cuerpo:hover {
 }
 
 .js .servicio + .servicio::before {
-  transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
+  transition: transform 1.2s var(--ease-in-out) 0.2s;
 }
 
 .js [data-revelar]:not(.is-visible) .servicio + .servicio::before {
@@ -1632,8 +1838,10 @@ label.fila__cuerpo:hover {
 
 /* Ensamble: cada corchete baja y los puntos guía se extienden */
 .js .familia__lista {
-  transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1);
-  transition-delay: calc(var(--n, 0) * 140ms + 0.1s);
+  transition:
+    clip-path 1.1s var(--ease-in-out),
+    border-color 0.25s ease;
+  transition-delay: calc(var(--n, 0) * 140ms + 0.1s), 0s;
   clip-path: inset(-1rem -1rem -1rem -2rem);
 }
 
@@ -1643,8 +1851,10 @@ label.fila__cuerpo:hover {
 
 .js .instrumento::after {
   transform-origin: left center;
-  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
-  transition-delay: calc(var(--n, 0) * 140ms + 0.45s);
+  transition:
+    transform 1s var(--ease-in-out),
+    border-color 0.2s ease;
+  transition-delay: calc(var(--n, 0) * 140ms + 0.45s), 0s;
 }
 
 .js [data-revelar]:not(.is-visible) .instrumento::after {
@@ -1683,7 +1893,7 @@ label.fila__cuerpo:hover {
   transform-origin: left center;
   transition:
     opacity 0.3s ease,
-    transform 1.3s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--fila, 0) * 80ms + 0.2s);
+    transform 1.3s var(--ease-in-out) calc(var(--fila, 0) * 80ms + 0.2s);
 }
 
 .js [data-revelar]:not(.is-visible) .pentagrama__lineas {
@@ -1692,7 +1902,7 @@ label.fila__cuerpo:hover {
 
 /* Condiciones: la línea dorada bajo cada título se traza */
 .js .condicion h3::after {
-  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform 1s var(--ease-in-out);
   transition-delay: calc(var(--n, 0) * 120ms + 0.25s);
 }
 
@@ -1703,17 +1913,17 @@ label.fila__cuerpo:hover {
 /* Pie: pentagrama final con doble barra y "Fine" */
 .js .fine__linea {
   transform-origin: left center;
-  transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform 1.6s var(--ease-in-out);
   transition-delay: calc(var(--n, 0) * 90ms);
 }
 
 .js .fine__barra {
   transform-origin: top center;
-  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.5s;
+  transition: transform 0.7s var(--ease-out) 1.5s;
 }
 
 .js .fine__texto {
-  transition: opacity 0.8s ease 1.9s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.9s;
+  transition: opacity 0.8s ease 1.9s, transform 0.8s var(--ease-out) 1.9s;
 }
 
 .js [data-revelar]:not(.is-visible) .fine__linea {
@@ -1734,7 +1944,7 @@ label.fila__cuerpo:hover {
   opacity: 0;
   transform: translateY(-6px);
   pointer-events: none;
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: opacity 0.6s ease, transform 0.6s var(--ease-out);
 }
 
 .js .cabecera.con-marca .marca {
@@ -1765,11 +1975,86 @@ label.fila__cuerpo:hover {
   z-index: -1;
   background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
   transform: translateX(-110%);
-  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.8s var(--ease-out);
 }
 
 .boton--oro:hover::after {
   transform: translateX(110%);
+}
+
+/* --- Respuestas de la calculadora ----------------------------------------- */
+
+/* Una línea nueva del resumen llega desde la partitura (a la izquierda) */
+.resumen__lineas li.is-nueva,
+.resumen__pendientes li.is-nueva {
+  animation: linea-entra 320ms var(--ease-out) both;
+  animation-delay: calc(var(--n, 0) * 60ms);
+}
+
+@keyframes linea-entra {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* El total late desde su borde derecho cuando cambia */
+.resumen__total output {
+  transform-origin: right center;
+}
+
+.barra-total strong {
+  display: inline-block;
+  transform-origin: left center;
+}
+
+/* Con fecha, hora y lugar completos, un destello recorre el botón de envío una vez */
+.resumen__enviar.is-lista::after {
+  animation: destello-boton 1.1s var(--ease-in-out);
+}
+
+@keyframes destello-boton {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(110%); }
+}
+
+/* Avisos y campos que aparecen: entran desde arriba en lugar de saltar */
+.campo__error,
+.resumen__aviso,
+.duracion,
+.campo--en-linea {
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+@starting-style {
+  .campo__error,
+  .resumen__aviso,
+  .duracion,
+  .campo--en-linea {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Ensamble: al pasar el cursor, la familia y el integrante se encienden en oro */
+@media (hover: hover) and (pointer: fine) {
+  .familia:hover .familia__lista {
+    border-left-color: var(--oro);
+  }
+
+  .familia__lista li:hover .instrumento::after {
+    border-bottom-color: var(--oro);
+  }
+
+  .familia__lista li:hover .integrante {
+    color: var(--tinta);
+  }
+}
+
+.familia__lista {
+  transition: border-color 0.25s ease;
+}
+
+.integrante {
+  transition: color 0.2s ease;
 }
 
 /* --- Adaptación a pantallas medianas y pequeñas -------------------------- */
@@ -1865,6 +2150,14 @@ label.fila__cuerpo:hover {
 
   .navegacion__lista.is-abierta {
     display: flex;
+  }
+
+  .navegacion {
+    position: static;
+  }
+
+  .navegacion__lista.navegacion__activa {
+    display: none;
   }
 
   .navegacion__lista a {
@@ -2021,5 +2314,15 @@ label.fila__cuerpo:hover {
     animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
+  }
+
+  /* El progreso de lectura indica estado, no es movimiento decorativo: se mantiene */
+  .cabecera__progreso {
+    animation-duration: auto !important;
+  }
+
+  /* Sin cabezal ni destellos: el instrumento elegido se marca sin barrido */
+  .pentagrama__lineas::after {
+    display: none;
   }
 }
