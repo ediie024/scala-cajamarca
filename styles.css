@@ -191,6 +191,71 @@ label.fila__cuerpo:active {
   font-size: 0.95rem;
 }
 
+/* --- Descarga de la proforma: enlace discreto, siempre sobre fondo azul --- */
+
+.descarga {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3rem; /* área táctil cómoda aunque se vea como enlace */
+  padding: 0 0.25rem;
+  font: 400 1rem/1.3 var(--sans);
+  color: var(--oro-claro);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.descarga span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(217, 191, 140, 0.45);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s ease;
+}
+
+/* inline-block corta el subrayado heredado: el peso del archivo es secundario */
+.descarga small {
+  display: inline-block;
+  margin-left: 0.35em;
+  font-size: 0.85em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.descarga:hover {
+  color: #e7d3a8;
+}
+
+.descarga:hover span {
+  text-decoration-color: currentColor;
+}
+
+.descarga__icono {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.descarga__flecha {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .descarga:hover .descarga__flecha,
+  .boton:hover .descarga__flecha {
+    transform: translateY(2px);
+  }
+}
+
+.descarga--resumen {
+  min-height: 2.75rem;
+  margin-top: 0.35rem;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
 /* --- Cabecera ------------------------------------------------------------ */
 
 .cabecera {
@@ -2460,6 +2525,11 @@ label.fila__cuerpo:hover {
     animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
+  }
+
+  /* La flecha de descarga no se desplaza: basta el cambio de color */
+  .descarga__flecha {
+    transform: none !important;
   }
 
   /* El progreso de lectura indica estado, no es movimiento decorativo: se mantiene */
