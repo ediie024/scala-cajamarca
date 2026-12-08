@@ -911,6 +911,80 @@ label.fila__cuerpo:active {
   color: var(--pizarra);
 }
 
+/* Repertorio para bodas: banda bajo los servicios, con la doble barra de compás */
+.repertorio {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 3.5vw, 2.75rem);
+  background: #fff;
+  border: 1px solid var(--linea-tenue);
+  border-left: 5px double var(--oro);
+}
+
+.repertorio__texto {
+  flex: 1 1 26rem;
+  max-width: 40rem;
+}
+
+.repertorio h3 {
+  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.65rem);
+  color: var(--azul);
+}
+
+.repertorio p {
+  margin-top: 0.5rem;
+  line-height: 1.6;
+  color: var(--pizarra);
+}
+
+.repertorio p a {
+  color: var(--azul);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--oro);
+  text-underline-offset: 0.2em;
+}
+
+.repertorio__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Botones sobre fondo claro */
+.boton--azul {
+  background: var(--azul);
+  color: #fff;
+}
+
+.boton--azul:hover {
+  background: var(--azul-medio);
+}
+
+.boton--contorno-azul {
+  border-color: rgba(35, 49, 96, 0.35);
+  color: var(--azul);
+}
+
+.boton--contorno-azul:hover {
+  border-color: var(--azul);
+  background: rgba(35, 49, 96, 0.04);
+}
+
+.boton__detalle {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.contacto__repertorio {
+  margin-top: 0.75rem;
+}
+
 /* --- Ensamble (página de instrumentación) -------------------------------- */
 
 .ensamble {
@@ -2508,6 +2582,11 @@ label.fila__cuerpo:hover {
 
   .contacto__acciones .boton {
     flex: 1 1 auto;
+  }
+
+  .repertorio__acciones,
+  .repertorio__acciones .boton {
+    flex: 1 1 100%;
   }
 }
 

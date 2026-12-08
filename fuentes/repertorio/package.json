@@ -1,0 +1,11 @@
+{
+  "name": "scala-repertorio",
+  "private": true,
+  "description": "Genera el PDF rellenable del repertorio de eucaristías matrimoniales",
+  "scripts": {
+    "generar": "node generar.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  }
+}
