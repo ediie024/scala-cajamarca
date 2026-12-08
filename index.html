@@ -19,6 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Solo el glifo de la clave de sol (U+1D11E) de Noto Music, para las marcas de agua -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Music&text=%F0%9D%84%9E&display=block" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js')</script>
 
@@ -68,6 +70,10 @@
     <!-- Portada -->
     <section class="portada" id="inicio" aria-labelledby="titulo-portada">
       <div class="portada__luz" aria-hidden="true"></div>
+      <div class="portada__claves" aria-hidden="true">
+        <span class="clave clave--izquierda">&#x1D11E;</span>
+        <span class="clave clave--derecha">&#x1D11E;</span>
+      </div>
       <div class="contenedor portada__composicion" data-portada>
       <!-- logo-animado -->
       <div class="logo-animado" role="img" aria-label="Scala, Grupo Musical">
@@ -154,6 +160,76 @@
           <h2 id="titulo-servicios" data-revelar="titulo">Servicios</h2>
           <p data-revelar style="--retraso:.15s">Música para la liturgia y para los momentos importantes de su familia, su parroquia o su institución.</p>
         </header>
+
+        <!-- Momentos: ilustraciones a línea, cada una en su compás; se dibujan al entrar en pantalla -->
+        <ul class="momentos" data-revelar="momentos" aria-label="Algunas de las celebraciones que acompañamos">
+          <li class="momento" style="--n:0">
+            <svg class="momento__dibujo" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <path pathLength="1" style="--k:0" d="M24 72a24 24 0 1 0 48 0a24 24 0 1 0 -48 0"/>
+              <path pathLength="1" style="--k:1" d="M48 72a24 24 0 1 0 48 0a24 24 0 1 0 -48 0"/>
+              <path pathLength="1" style="--k:2" d="M64 41L68 34H76L80 41L72 50Z"/>
+              <path pathLength="1" style="--k:3" d="M64 41H80M68 34L72 41L76 34"/>
+              <path pathLength="1" style="--k:4" d="M86 30l5-5M89 38h6M82 24l1-6"/>
+            </svg>
+            <span class="momento__nombre">Matrimonios</span>
+          </li>
+          <li class="momento" style="--n:1">
+            <svg class="momento__dibujo" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <path pathLength="1" style="--k:0" d="M60 102C44 96 30 82 28 66C27 54 34 44 44 38C52 34 68 34 76 38C86 44 93 54 92 66C90 82 76 96 60 102Z"/>
+              <path pathLength="1" style="--k:1" d="M60 102L36 48M60 102L47 39M60 102L60 36M60 102L73 39M60 102L84 48"/>
+              <path pathLength="1" style="--k:2" d="M50 100L45 108H75L70 100"/>
+              <path pathLength="1" style="--k:3" d="M60 6C60 6 53 15 53 19.5a7 7 0 0 0 14 0C67 15 60 6 60 6Z"/>
+              <path pathLength="1" style="--k:4" d="M42 16C42 16 38 21 38 23.5a4 4 0 0 0 8 0C46 21 42 16 42 16ZM78 16C78 16 74 21 74 23.5a4 4 0 0 0 8 0C82 21 78 16 78 16Z"/>
+            </svg>
+            <span class="momento__nombre">Bautizos</span>
+          </li>
+          <li class="momento" style="--n:2">
+            <svg class="momento__dibujo" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <path pathLength="1" style="--k:0" d="M46 28a14 14 0 1 0 28 0a14 14 0 1 0 -28 0"/>
+              <path pathLength="1" style="--k:1" d="M60 21V35M53 28H67"/>
+              <path pathLength="1" style="--k:2" d="M60 4v6M42 11l4 4M78 11l-4 4M35 28h6M85 28h-6"/>
+              <path pathLength="1" style="--k:3" d="M38 54H82C82 72 72 82 60 82C48 82 38 72 38 54Z"/>
+              <path pathLength="1" style="--k:4" d="M60 82V100M54 91a6 3 0 1 0 12 0a6 3 0 1 0 -12 0"/>
+              <path pathLength="1" style="--k:5" d="M42 108C46 101 74 101 78 108Z"/>
+            </svg>
+            <span class="momento__nombre">Primera comunión</span>
+          </li>
+          <li class="momento" style="--n:3">
+            <svg class="momento__dibujo" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <path pathLength="1" style="--k:0" d="M38 30A22 22 0 0 1 82 30"/>
+              <path pathLength="1" style="--k:1" d="M60 14C66 22 68 28 68 33C68 38 64 41 60 41C56 41 52 38 52 33C52 28 54 22 60 14Z"/>
+              <path pathLength="1" style="--k:2" d="M60 25C62.5 29 63.5 32 62.5 35C61.5 37 58.5 37 57.5 35C56.5 32 57.5 29 60 25Z"/>
+              <path pathLength="1" style="--k:3" d="M60 41V47M50 50V98H70V50M50 50a10 3 0 1 0 20 0a10 3 0 1 0 -20 0"/>
+              <path pathLength="1" style="--k:4" d="M66 52V61a2 2 0 0 1 -4 0V54"/>
+              <path pathLength="1" style="--k:5" d="M36 98H84C82 106 38 106 36 98Z"/>
+            </svg>
+            <span class="momento__nombre">Honras</span>
+          </li>
+          <li class="momento" style="--n:4">
+            <svg class="momento__dibujo" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <path pathLength="1" style="--k:0" d="M56 10a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M55 22V14H65V22"/>
+              <path pathLength="1" style="--k:1" d="M60 22C48 22 42 32 42 46C42 62 38 72 30 80H90C82 72 78 62 78 46C78 32 72 22 60 22Z"/>
+              <path pathLength="1" style="--k:2" d="M28 80H92V86H28Z"/>
+              <path pathLength="1" style="--k:3" d="M43 60C52 63 68 63 77 60"/>
+              <path pathLength="1" style="--k:4" d="M60 86V90M55 95a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/>
+              <path pathLength="1" style="--k:5" d="M22 42C18 48 18 56 22 62M98 42C102 48 102 56 98 62M14 46C12 50 12 54 14 58M106 46C108 50 108 54 106 58"/>
+            </svg>
+            <span class="momento__nombre">Fiestas patronales</span>
+          </li>
+          <li class="momento" style="--n:5">
+            <svg class="momento__dibujo" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <g transform="translate(-9 0)">
+                <path pathLength="1" style="--k:0" d="M60 46C70 46 76 49 76 56C76 62 70 64 70 70C70 76 79 78 79 90C79 101 70 106 60 106C50 106 41 101 41 90C41 78 50 76 50 70C50 64 44 62 44 56C44 49 50 46 60 46Z"/>
+                <path pathLength="1" style="--k:1" d="M57 76V18H63V76"/>
+                <path pathLength="1" style="--k:2" d="M54 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M51 21H57M63 25H69"/>
+                <path pathLength="1" style="--k:3" d="M51 76C49 80 53 84 51 88M69 76C71 80 67 84 69 88"/>
+                <path pathLength="1" style="--k:4" d="M54 91H66M57 95L58 102H62L63 95Z"/>
+              </g>
+              <path pathLength="1" style="--k:5" d="M79 109L95 15L97.5 22.5L84.5 100.5L83.3 107.4L79.3 107"/>
+            </svg>
+            <span class="momento__nombre">Conciertos</span>
+          </li>
+        </ul>
 
         <div class="servicios" data-revelar="servicios">
           <article class="servicio">

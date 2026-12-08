@@ -191,6 +191,8 @@
   if (portada && conMovimiento()) {
     const logo = $('.logo-animado', portada);
     const texto = $('.portada__texto', portada);
+    // Las claves de sol van más lento que el contenido: parecen estar más al fondo
+    const claves = $$('.clave', portada).map((el, i) => ({ el, recorrido: i === 0 ? 150 : 80 }));
     let previo = -1;
     const mover = () => {
       const p = Math.min(1, Math.max(0, window.scrollY / (portada.offsetHeight || 1)));
@@ -199,6 +201,7 @@
       logo.style.transform = `translateY(${(p * 66).toFixed(1)}px)`;
       logo.style.opacity = (1 - p * 0.75).toFixed(3);
       texto.style.transform = `translateY(${(p * 16).toFixed(1)}px)`;
+      claves.forEach((c) => { c.el.style.transform = `translateY(${(p * c.recorrido).toFixed(1)}px)`; });
     };
     alDesplazar.push(mover);
     mover();

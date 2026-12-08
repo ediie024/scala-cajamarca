@@ -525,6 +525,46 @@ label.fila__cuerpo:active {
   pointer-events: none;
 }
 
+/* Claves de sol: marcas de agua de la portada. Contorno dorado muy tenue sobre un
+   relleno casi invisible; entran con la portada y se mueven más lento al desplazarse. */
+.portada__claves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.clave {
+  position: absolute;
+  font-family: "Noto Music", serif;
+  font-weight: 400;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.035);
+  -webkit-text-stroke: 1px rgba(217, 191, 140, 0.2);
+  opacity: 0;
+  animation: clave-aparece 2.4s var(--ease-out) forwards;
+}
+
+.clave--izquierda {
+  left: -2%;
+  top: 4%;
+  font-size: clamp(17rem, 36vw, 36rem);
+  rotate: -9deg;
+  animation-delay: 0.5s;
+}
+
+.clave--derecha {
+  right: 4%;
+  top: 42%;
+  font-size: clamp(9rem, 19vw, 19rem);
+  rotate: 10deg;
+  animation-delay: 0.85s;
+}
+
+@keyframes clave-aparece {
+  from { opacity: 0; translate: 0 48px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
 .portada__composicion {
   position: relative;
 }
@@ -662,6 +702,63 @@ label.fila__cuerpo:active {
   margin-top: 1rem;
   font-size: 1.125rem;
   color: var(--pizarra);
+}
+
+/* --- Momentos: ilustraciones de celebraciones ------------------------------
+   Cada ilustración ocupa un compás: barras finas entre ellas, línea arriba y abajo. */
+
+.momentos {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0 0 clamp(3rem, 6vw, 4.5rem);
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--linea-tenue);
+}
+
+.momento {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0.75rem;
+  text-align: center;
+}
+
+.momento + .momento {
+  border-left: 1px solid var(--linea-tenue);
+}
+
+.momento__dibujo {
+  width: clamp(68px, 7vw, 92px);
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--oro-oscuro);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 220ms var(--ease-out);
+}
+
+/* Patrón 1-2 y desfase 1.01: oculto no deja ni un punto; en 0 se ve el trazo completo */
+.momento__dibujo path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
+}
+
+.momento__nombre {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.25;
+  color: var(--azul);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .momento:hover .momento__dibujo {
+    transform: translateY(-4px);
+  }
 }
 
 /* --- Servicios ----------------------------------------------------------- */
@@ -1786,6 +1883,7 @@ label.fila__cuerpo:hover {
 
 /* Contenedores cuyo contenido anima por dentro: no se desplazan ellos mismos */
 .js [data-revelar="servicios"]:not(.is-visible),
+.js [data-revelar="momentos"]:not(.is-visible),
 .js [data-revelar="instrumentacion"]:not(.is-visible),
 .js [data-revelar="partitura"]:not(.is-visible),
 .js [data-revelar="condiciones"]:not(.is-visible),
@@ -1834,6 +1932,26 @@ label.fila__cuerpo:hover {
 
 .js [data-revelar]:not(.is-visible) .servicio + .servicio::before {
   transform: scaleY(0);
+}
+
+/* Momentos: cada ilustración se dibuja trazo a trazo, de izquierda a derecha */
+.js .momento__dibujo path {
+  transition: stroke-dashoffset 1.4s var(--ease-in-out);
+  transition-delay: calc(var(--n, 0) * 140ms + var(--k, 0) * 110ms + 0.1s);
+}
+
+.js [data-revelar]:not(.is-visible) .momento__dibujo path {
+  stroke-dashoffset: 1.01;
+}
+
+.js .momento__nombre {
+  transition: opacity 0.6s ease, transform 0.8s var(--ease-out);
+  transition-delay: calc(var(--n, 0) * 140ms + 0.45s);
+}
+
+.js [data-revelar]:not(.is-visible) .momento__nombre {
+  opacity: 0;
+  transform: translateY(6px);
 }
 
 /* Ensamble: cada corchete baja y los puntos guía se extienden */
@@ -2060,6 +2178,18 @@ label.fila__cuerpo:hover {
 /* --- Adaptación a pantallas medianas y pequeñas -------------------------- */
 
 @media (max-width: 1020px) {
+  .momentos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .momento:nth-child(3n + 1) {
+    border-left: 0;
+  }
+
+  .momento:nth-child(n + 4) {
+    border-top: 1px solid var(--linea-tenue);
+  }
+
   .calculadora {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2241,6 +2371,22 @@ label.fila__cuerpo:hover {
 
   .servicio__lista--columnas {
     columns: 1;
+  }
+
+  .momentos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .momento:nth-child(n) {
+    border-left: 1px solid var(--linea-tenue);
+  }
+
+  .momento:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .momento:nth-child(n + 3) {
+    border-top: 1px solid var(--linea-tenue);
   }
 
   .familia {
