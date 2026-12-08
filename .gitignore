@@ -1,0 +1,4 @@
+# Configuración local de herramientas (no se publica)
+.claude/
+.impeccable/
+.DS_Store

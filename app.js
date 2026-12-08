@@ -1,0 +1,614 @@
+(() => {
+  'use strict';
+
+  /* ======================================================================
+     DATOS DE LA PROFORMA 2026
+     Para cambiar precios, celebraciones o instrumentos, edite solo esta parte.
+       r1 = Rubro 1, por hora: misas de honras, bautizos y similares
+       r2 = Rubro 2, por misa: matrimonios, aniversarios, fiestas patronales
+       null = tarifa a coordinar
+     ====================================================================== */
+
+  const WHATSAPP = '51976851811';
+
+  const CELEBRACIONES = [
+    { id: 'honras', nombre: 'Honras o defunción', rubro: 1 },
+    { id: 'bautizo', nombre: 'Bautizo', rubro: 1 },
+    { id: 'comunion', nombre: 'Primera comunión', rubro: 1 },
+    { id: 'confirmacion', nombre: 'Confirmación', rubro: 1 },
+    { id: 'novena', nombre: 'Novena', rubro: 1 },
+    { id: 'matrimonio', nombre: 'Matrimonio', rubro: 2 },
+    { id: 'aniversario', nombre: 'Aniversario de bodas', rubro: 2 },
+    { id: 'patronal', nombre: 'Fiesta patronal', rubro: 2 },
+    { id: 'institucional', nombre: 'Clausura, apertura o aniversario', rubro: 2 },
+    { id: 'social', nombre: 'Recepción, pedida de mano o matrimonio civil', rubro: 3 },
+    { id: 'concierto', nombre: 'Recital o concierto', rubro: 3 },
+  ];
+
+  const GRUPOS = [
+    { rubro: 1, titulo: 'Misas que se cobran por hora' },
+    { rubro: 2, titulo: 'Misas con tarifa por celebración' },
+    { rubro: 3, titulo: 'Eventos sociales y conciertos' },
+  ];
+
+  // motivo: las notas que aparecen en el pentagrama (0 = línea inferior, 8 = línea superior)
+  const MUSICOS = [
+    // El director va siempre primero y viene marcado por defecto
+    {
+      id: 'piano', nombre: 'Tenor lírico ligero y piano', detalle: 'Dirección musical', r1: 150, r2: 200, variable: true, porDefecto: true, figura: 'negra',
+      motivo: [[0, 2, 4], [1, 3, 5], [2, 4, 6], [1, 3, 5], [0, 2, 4], [-1, 1, 3], [0, 2, 4]],
+    },
+    {
+      id: 'violin', nombre: 'Violín', r1: 100, r2: 130, figura: 'negra',
+      motivo: [[6], [8], [7], [9], [8], [6], [7], [5], [6], [8]],
+    },
+    {
+      id: 'cello', nombre: 'Violoncello', r1: 100, r2: 130, figura: 'blanca',
+      motivo: [[0], [-2], [1], [-1], [2], [0], [-1]],
+    },
+    {
+      id: 'flauta', nombre: 'Flauta traversa', detalle: 'Incluye clarinete', r1: 100, r2: 130, figura: 'negra',
+      motivo: [[7], [9], [8], [10], [9], [7], [8], [6], [7], [9]],
+    },
+    {
+      id: 'voces', nombre: 'Voz blanca femenina', detalle: 'Hasta tres voces', r1: 100, r2: 130, max: 3, figura: 'blanca',
+      motivo: [[8, 6, 4], [9, 7, 5], [7, 5, 3], [8, 6, 4], [9, 7, 5], [8, 6, 4]],
+    },
+    {
+      id: 'soprano', nombre: 'Soprano', detalle: 'Viaja desde Lima', r1: null, r2: null, figura: 'blanca',
+      motivo: [[7], [9], [8], [10], [9], [8]],
+    },
+    {
+      id: 'tenor', nombre: 'Tenor lírico-dramático', r1: 100, r2: 130, figura: 'negra',
+      motivo: [[3], [5], [4], [6], [5], [3], [4], [2]],
+    },
+  ];
+
+  const FORMACIONES = {
+    'tenor-piano': { piano: 1 },
+    'cuerdas-piano': { violin: 1, cello: 1, piano: 1 },
+    'voces-piano': { voces: 3, piano: 1 },
+    completo: { violin: 1, cello: 1, flauta: 1, voces: 3, tenor: 1, piano: 1 },
+    reiniciar: { piano: 1 },
+  };
+
+  const HORAS_MIN = 1;
+  const HORAS_MAX = 6;
+
+  /* ====================================================================== */
+
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+  const soles = new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN', minimumFractionDigits: 2 });
+  const dinero = (n) => soles.format(n);
+  const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+  const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const estado = {
+    celebracion: 'matrimonio',
+    horas: 1,
+    seleccion: Object.fromEntries(MUSICOS.map((m) => [m.id, m.porDefecto ? 1 : 0])),
+    nombre: '',
+    fecha: '',
+    hora: '',
+    sitio: '',
+    lugar: 'ciudad',
+    intentoEnvio: false,
+    arreglos: false,
+    nArreglos: 1,
+  };
+
+  const celebracionActual = () => CELEBRACIONES.find((c) => c.id === estado.celebracion);
+
+  /* --- Enlaces de WhatsApp ------------------------------------------------ */
+
+  const enlaceWhatsApp = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+
+  $$('[data-whatsapp]').forEach((a) => {
+    a.href = enlaceWhatsApp('Hola, quisiera información sobre la Agrupación Musical Scala.');
+  });
+
+  /* --- Menú móvil --------------------------------------------------------- */
+
+  const botonMenu = $('.navegacion__boton');
+  const listaMenu = $('#menu');
+
+  const cerrarMenu = () => {
+    botonMenu.setAttribute('aria-expanded', 'false');
+    listaMenu.classList.remove('is-abierta');
+  };
+
+  botonMenu.addEventListener('click', () => {
+    const abrir = botonMenu.getAttribute('aria-expanded') !== 'true';
+    botonMenu.setAttribute('aria-expanded', String(abrir));
+    listaMenu.classList.toggle('is-abierta', abrir);
+  });
+
+  listaMenu.addEventListener('click', (e) => {
+    if (e.target.closest('a')) cerrarMenu();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') cerrarMenu();
+  });
+
+  /* --- Animaciones al desplazarse ---------------------------------------- */
+
+  // Índice de cada hijo para escalonar su entrada (--n)
+  $$('[data-escalonar]').forEach((padre) => {
+    [...padre.children].forEach((hijo, n) => hijo.style.setProperty('--n', n));
+  });
+
+  const revelables = $$('[data-revelar]');
+  if ('IntersectionObserver' in window) {
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (!entrada.isIntersecting) return;
+        entrada.target.classList.add('is-visible');
+        observador.unobserve(entrada.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+    revelables.forEach((el) => observador.observe(el));
+  } else {
+    revelables.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // La marca de la cabecera aparece cuando el logo grande sale de vista
+  const cabecera = $('.cabecera');
+  const logoPortada = $('.logo-animado');
+  if (cabecera && logoPortada && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entrada]) => {
+      cabecera.classList.toggle('con-marca', !entrada.isIntersecting);
+    }, { rootMargin: '-72px 0px 0px 0px' }).observe(logoPortada);
+  } else if (cabecera) {
+    cabecera.classList.add('con-marca');
+  }
+
+  // Parallax suave: el logo se aleja y se desvanece un poco al bajar
+  const portada = $('.portada');
+  if (portada && !reducirMovimiento.matches) {
+    let pendiente = false;
+    const mover = () => {
+      pendiente = false;
+      const alto = portada.offsetHeight || 1;
+      const p = Math.min(1, Math.max(0, window.scrollY / alto));
+      portada.style.setProperty('--desplazamiento', p.toFixed(3));
+    };
+    window.addEventListener('scroll', () => {
+      if (!pendiente) {
+        pendiente = true;
+        requestAnimationFrame(mover);
+      }
+    }, { passive: true });
+    mover();
+  }
+
+  /* --- Calculadora -------------------------------------------------------- */
+
+  const raiz = $('[data-calculadora]');
+  if (!raiz) return;
+
+  function pintarCelebraciones() {
+    $('[data-celebraciones]').innerHTML = GRUPOS.map((g) => `
+      <div class="grupo-celebracion" role="radiogroup" aria-labelledby="grupo-${g.rubro}">
+        <p class="grupo-celebracion__titulo" id="grupo-${g.rubro}">${g.titulo}</p>
+        <div class="chips">
+          ${CELEBRACIONES.filter((c) => c.rubro === g.rubro).map((c) => `
+            <label class="chip">
+              <input type="radio" name="celebracion" value="${c.id}"${c.id === estado.celebracion ? ' checked' : ''}>
+              <span>${c.nombre}</span>
+            </label>`).join('')}
+        </div>
+      </div>`).join('');
+  }
+
+  // Dibuja las notas de un instrumento sobre su pentagrama
+  function notasHTML(m) {
+    const capas = m.max ? Math.max(1, estado.seleccion[m.id]) : Infinity;
+    const total = m.motivo.length;
+
+    return m.motivo.map((acorde, i) => {
+      const alturas = acorde.slice(0, capas);
+      const ys = alturas.map((p) => 48 - p * 4);
+      const yMin = Math.min(...ys);
+      const yMax = Math.max(...ys);
+      const media = alturas.reduce((a, b) => a + b, 0) / alturas.length;
+      const x = 5 + (i * 86) / (total - 1);
+
+      const plica = media < 4
+        ? `<i class="plica plica--arriba" style="top:${yMin - 26}px;height:${yMax - yMin + 26}px"></i>`
+        : `<i class="plica plica--abajo" style="top:${yMin}px;height:${yMax - yMin + 26}px"></i>`;
+
+      let adicionales = '';
+      const pMin = Math.min(...alturas);
+      const pMax = Math.max(...alturas);
+      for (let q = -2; q >= pMin; q -= 2) adicionales += `<i class="linea-adicional" style="top:${48 - q * 4}px"></i>`;
+      for (let q = 10; q <= pMax; q += 2) adicionales += `<i class="linea-adicional" style="top:${48 - q * 4}px"></i>`;
+
+      const cabezas = ys.map((y) => `<i class="cabeza cabeza--${m.figura}" style="top:${y}px"></i>`).join('');
+
+      return `<span class="nota" style="left:calc(${x.toFixed(2)}% - 5px);--i:${i}">${adicionales}${cabezas}${plica}</span>`;
+    }).join('');
+  }
+
+  function filaHTML(m, indice) {
+    const nombre = `
+      <span class="fila__nombre">
+        <span class="fila__indicador" aria-hidden="true"></span>
+        <span>${m.nombre}${m.detalle ? `<small>${m.detalle}</small>` : ''}</span>
+      </span>`;
+    const pentagrama = `
+      <span class="pentagrama" aria-hidden="true">
+        <span class="pentagrama__lineas"></span>
+        <span data-notas>${notasHTML(m)}</span>
+      </span>`;
+
+    if (m.max) {
+      return `
+        <li class="fila fila--cantidad" data-id="${m.id}" style="--fila:${indice}">
+          <div class="fila__cuerpo" data-alternar>
+            ${nombre}
+            ${pentagrama}
+            <span class="fila__precio">
+              <span data-precio></span>
+              <span class="contador contador--pequeno" role="group" aria-label="Cantidad de voces blancas">
+                <button type="button" data-cantidad="-1" aria-label="Quitar una voz">−</button>
+                <output data-cantidad-valor>0</output>
+                <button type="button" data-cantidad="1" aria-label="Agregar una voz">+</button>
+              </span>
+            </span>
+          </div>
+        </li>`;
+    }
+
+    return `
+      <li class="fila" data-id="${m.id}" style="--fila:${indice}">
+        <input type="checkbox" class="fila__check" id="musico-${m.id}" data-musico="${m.id}">
+        <label class="fila__cuerpo" for="musico-${m.id}">
+          ${nombre}
+          ${pentagrama}
+          <span class="fila__precio" data-precio></span>
+        </label>
+      </li>`;
+  }
+
+  function pintarSistema() {
+    $('[data-sistema]').innerHTML = MUSICOS.map((m, i) => filaHTML(m, i)).join('');
+  }
+
+  function repintarNotas(id) {
+    const m = MUSICOS.find((x) => x.id === id);
+    const fila = $(`.fila[data-id="${id}"]`);
+    if (m && fila) $('[data-notas]', fila).innerHTML = notasHTML(m);
+  }
+
+  function textoPrecio(m, rubro) {
+    if (m.r1 == null) return 'A coordinar<small>tarifa y viaje</small>';
+    const precio = rubro === 1 ? m.r1 : m.r2;
+    const unidad = rubro === 1 ? 'por hora' : rubro === 2 ? 'por misa' : 'desde';
+    return `${dinero(precio)}<small>${m.max ? 'cada voz, ' : ''}${unidad}</small>`;
+  }
+
+  function calcular() {
+    const cel = celebracionActual();
+    const horas = cel.rubro === 1 ? estado.horas : 1;
+    const lineas = [];
+    const pendientes = [];
+    let total = 0;
+
+    if (cel.rubro === 3) {
+      pendientes.push('En eventos sociales y conciertos el costo se coordina según sus requerimientos y puede ser igual o mayor al de una misa.');
+    }
+
+    for (const m of MUSICOS) {
+      const cantidad = estado.seleccion[m.id];
+      if (!cantidad) continue;
+
+      if (m.r1 == null) {
+        lineas.push({ nombre: m.nombre, detalle: m.detalle, monto: null });
+        pendientes.push('La soprano reside en Lima: su tarifa y su viaje se coordinan aparte.');
+        continue;
+      }
+
+      const unitario = cel.rubro === 1 ? m.r1 : m.r2;
+      const subtotal = unitario * cantidad * horas;
+      const partes = [cantidad > 1 ? `${cantidad} × ${dinero(unitario)}` : dinero(unitario)];
+      if (cel.rubro === 1) partes.push(plural(horas, 'hora', 'horas'));
+
+      total += subtotal;
+      lineas.push({
+        nombre: cantidad > 1 ? `${m.nombre} (${cantidad})` : m.nombre,
+        detalle: partes.join(' × '),
+        monto: subtotal,
+      });
+
+      if (m.variable) pendientes.push('La tarifa de tenor y piano puede variar según el tipo de eucaristía o evento.');
+    }
+
+    if (estado.lugar === 'fuera') {
+      pendientes.push('Fuera de la ciudad se coordina un monto adicional por movilidad.');
+    }
+    if (estado.arreglos) {
+      pendientes.push(`Arreglos musicales (${plural(estado.nArreglos, 'canción', 'canciones')}): se suma un costo simbólico por cada uno.`);
+    }
+
+    return { cel, horas, lineas, pendientes, total };
+  }
+
+  function contexto(cel) {
+    if (cel.rubro === 1) return `${cel.nombre}, tarifa por hora`;
+    if (cel.rubro === 2) return `${cel.nombre}, tarifa por misa`;
+    return `${cel.nombre}, monto a coordinar`;
+  }
+
+  function fechaLegible(iso) {
+    const [a, m, d] = iso.split('-').map(Number);
+    if (!a || !m || !d) return iso;
+    return new Date(a, m - 1, d).toLocaleDateString('es-PE', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+    });
+  }
+
+  function horaLegible(hhmm) {
+    const [h, m] = hhmm.split(':').map(Number);
+    if (Number.isNaN(h) || Number.isNaN(m)) return hhmm;
+    return new Date(2000, 0, 1, h, m).toLocaleTimeString('es-PE', { hour: 'numeric', minute: '2-digit' });
+  }
+
+  const zona = () => (estado.lugar === 'fuera' ? 'fuera de la ciudad de Cajamarca' : 'ciudad de Cajamarca');
+
+  const lugarCompleto = () => `${estado.sitio.trim()} (${zona()})`;
+
+  const escapar = (texto) => texto.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // Fecha, hora y lugar son obligatorios para enviar la cotización
+  function camposFaltantes() {
+    const faltan = [];
+    if (!estado.fecha || estado.fecha < campoFecha.min) faltan.push('fecha');
+    if (!estado.hora) faltan.push('hora');
+    if (!estado.sitio.trim()) faltan.push('sitio');
+    return faltan;
+  }
+
+  function mensajeWhatsApp(r) {
+    const l = ['Hola, quisiera cotizar a la Agrupación Musical Scala.'];
+    if (estado.nombre.trim()) l.push(`Mi nombre es ${estado.nombre.trim()}.`);
+    l.push('');
+    l.push(`Celebración: ${r.cel.nombre}`);
+    l.push(`Fecha: ${estado.fecha ? fechaLegible(estado.fecha) : 'por indicar'}`);
+    l.push(`Hora: ${estado.hora ? horaLegible(estado.hora) : 'por indicar'}`);
+    l.push(`Lugar: ${estado.sitio.trim() ? lugarCompleto() : zona()}`);
+    if (r.cel.rubro === 1) l.push(`Duración: ${plural(r.horas, 'hora', 'horas')}`);
+
+    if (r.lineas.length) {
+      l.push('', 'Formación:');
+      r.lineas.forEach((x) => l.push(`- ${x.nombre}`));
+      l.push('', `Total referencial de la calculadora: ${r.cel.rubro === 3 ? 'desde ' : ''}${dinero(r.total)}`);
+    }
+    if (estado.arreglos) {
+      l.push(`Arreglos: ${plural(estado.nArreglos, 'canción', 'canciones')} fuera del repertorio`);
+    }
+    l.push('', 'Gracias.');
+    return l.join('\n');
+  }
+
+  // El total cambia con un conteo breve; el lector de pantalla oye solo el valor final
+  let totalMostrado = 0;
+  let cuadro = 0;
+  let avisoPendiente = 0;
+  let respaldo = 0;
+
+  function mostrarTotal(valor, prefijo) {
+    const salidas = [$('[data-total]'), $('[data-barra-total]')];
+    const pintar = (v) => {
+      totalMostrado = v;
+      const texto = dinero(Math.round(v));
+      salidas.forEach((s) => { s.textContent = texto; });
+    };
+
+    cancelAnimationFrame(cuadro);
+    const desde = totalMostrado;
+
+    if (reducirMovimiento.matches || desde === valor) {
+      pintar(valor);
+    } else {
+      const inicio = performance.now();
+      const duracion = 420;
+      const paso = (t) => {
+        const k = Math.min(1, (t - inicio) / duracion);
+        pintar(desde + (valor - desde) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) cuadro = requestAnimationFrame(paso);
+      };
+      cuadro = requestAnimationFrame(paso);
+    }
+
+    // Respaldo: si el navegador pausa los cuadros (pestaña en segundo plano), fija el valor final
+    clearTimeout(respaldo);
+    respaldo = setTimeout(() => {
+      cancelAnimationFrame(cuadro);
+      pintar(valor);
+    }, 520);
+
+    clearTimeout(avisoPendiente);
+    avisoPendiente = setTimeout(() => {
+      $('[data-anuncio]').textContent = `${prefijo}: ${dinero(valor)}`;
+    }, 500);
+  }
+
+  function actualizar() {
+    const r = calcular();
+    const rubro = r.cel.rubro;
+
+    // Filas de la partitura
+    for (const m of MUSICOS) {
+      const fila = $(`.fila[data-id="${m.id}"]`);
+      const cantidad = estado.seleccion[m.id];
+      fila.classList.toggle('is-activa', cantidad > 0);
+      $('[data-precio]', fila).innerHTML = textoPrecio(m, rubro);
+
+      if (m.max) {
+        $('[data-cantidad-valor]', fila).textContent = cantidad;
+        $('[data-cantidad="-1"]', fila).disabled = cantidad <= 0;
+        $('[data-cantidad="1"]', fila).disabled = cantidad >= m.max;
+      } else {
+        $('.fila__check', fila).checked = cantidad > 0;
+      }
+    }
+
+    // Duración (solo para misas por hora)
+    $('[data-duracion]').hidden = rubro !== 1;
+    $('[data-horas-valor]').textContent = plural(estado.horas, 'hora', 'horas');
+    $('[data-horas="-1"]').disabled = estado.horas <= HORAS_MIN;
+    $('[data-horas="1"]').disabled = estado.horas >= HORAS_MAX;
+
+    // Resumen
+    $('[data-resumen-contexto]').textContent = contexto(r.cel);
+
+    const dato = (titulo, valor) => `
+      <div>
+        <dt>${titulo}</dt>
+        <dd${valor ? '' : ' class="por-indicar"'}>${valor ? escapar(valor) : 'Por indicar'}</dd>
+      </div>`;
+    $('[data-resumen-evento]').innerHTML =
+      dato('Fecha', estado.fecha ? fechaLegible(estado.fecha) : '') +
+      dato('Hora', estado.hora ? horaLegible(estado.hora) : '') +
+      dato('Lugar', estado.sitio.trim() ? lugarCompleto() : '');
+
+    // Errores: solo después del primer intento de envío
+    const faltan = camposFaltantes();
+    ['fecha', 'hora', 'sitio'].forEach((campo) => {
+      const entrada = $(`[data-campo="${campo}"]`);
+      const error = $(`[data-error="${campo}"]`);
+      const mostrar = estado.intentoEnvio && faltan.includes(campo);
+      error.hidden = !mostrar;
+      if (campo === 'fecha' && estado.fecha && estado.fecha < campoFecha.min) {
+        error.textContent = 'Esa fecha ya pasó. Elija una fecha próxima.';
+      } else if (campo === 'fecha') {
+        error.textContent = 'Indique la fecha del evento.';
+      }
+      if (mostrar) {
+        entrada.setAttribute('aria-invalid', 'true');
+        entrada.setAttribute('aria-describedby', error.id);
+      } else {
+        entrada.removeAttribute('aria-invalid');
+        entrada.removeAttribute('aria-describedby');
+      }
+    });
+    $('[data-aviso-envio]').hidden = !(estado.intentoEnvio && faltan.length);
+
+    $('[data-resumen-lineas]').innerHTML = r.lineas.length
+      ? r.lineas.map((x) => `
+          <li>
+            <span>${x.nombre}${x.detalle ? `<small>${x.detalle}</small>` : ''}</span>
+            <span class="resumen__monto">${x.monto == null ? 'A coordinar' : dinero(x.monto)}</span>
+          </li>`).join('')
+      : '<li class="resumen__vacio">Elija los músicos en la partitura para ver el total.</li>';
+
+    $('[data-resumen-pendientes]').innerHTML = r.pendientes.map((p) => `<li>${p}</li>`).join('');
+
+    const etiqueta = rubro === 3 ? 'Desde' : 'Total referencial';
+    $('[data-total-etiqueta]').textContent = etiqueta;
+    $('[data-barra-etiqueta]').textContent = etiqueta;
+    mostrarTotal(r.total, etiqueta);
+
+    $('[data-enviar]').href = enlaceWhatsApp(mensajeWhatsApp(r));
+  }
+
+  function fijarCantidad(id, valor) {
+    const m = MUSICOS.find((x) => x.id === id);
+    const tope = m.max || 1;
+    const nuevo = Math.min(tope, Math.max(0, valor));
+    if (nuevo === estado.seleccion[id]) return;
+    estado.seleccion[id] = nuevo;
+    if (m.max && nuevo > 0) repintarNotas(id);
+  }
+
+  /* --- Eventos ------------------------------------------------------------ */
+
+  pintarCelebraciones();
+  pintarSistema();
+
+  const campoFecha = $('[data-campo="fecha"]');
+  const hoy = new Date();
+  campoFecha.min = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  raiz.addEventListener('change', (e) => {
+    const t = e.target;
+
+    if (t.name === 'celebracion') {
+      estado.celebracion = t.value;
+    } else if (t.matches('[data-musico]')) {
+      fijarCantidad(t.dataset.musico, t.checked ? 1 : 0);
+    } else if (t.matches('[data-campo="lugar"]')) {
+      estado.lugar = t.value;
+    } else if (t.matches('[data-campo="arreglos"]')) {
+      estado.arreglos = t.checked;
+      $('[data-arreglos-cantidad]').hidden = !t.checked;
+    } else {
+      return;
+    }
+    actualizar();
+  });
+
+  raiz.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.matches('[data-campo="nombre"]')) estado.nombre = t.value;
+    else if (t.matches('[data-campo="fecha"]')) estado.fecha = t.value;
+    else if (t.matches('[data-campo="hora"]')) estado.hora = t.value;
+    else if (t.matches('[data-campo="sitio"]')) estado.sitio = t.value;
+    else if (t.matches('[data-campo="nArreglos"]')) estado.nArreglos = Math.min(30, Math.max(1, parseInt(t.value, 10) || 1));
+    else return;
+    actualizar();
+  });
+
+  raiz.addEventListener('click', (e) => {
+    const t = e.target;
+
+    const botonHoras = t.closest('[data-horas]');
+    if (botonHoras) {
+      estado.horas = Math.min(HORAS_MAX, Math.max(HORAS_MIN, estado.horas + Number(botonHoras.dataset.horas)));
+      actualizar();
+      return;
+    }
+
+    const botonCantidad = t.closest('[data-cantidad]');
+    if (botonCantidad) {
+      const id = botonCantidad.closest('.fila').dataset.id;
+      fijarCantidad(id, estado.seleccion[id] + Number(botonCantidad.dataset.cantidad));
+      actualizar();
+      return;
+    }
+
+    // Tocar la fila de voces (fuera del contador) agrega una voz o las quita todas
+    const filaAlternable = t.closest('[data-alternar]');
+    if (filaAlternable && !t.closest('.contador')) {
+      const id = filaAlternable.closest('.fila').dataset.id;
+      fijarCantidad(id, estado.seleccion[id] > 0 ? 0 : 1);
+      actualizar();
+      return;
+    }
+
+    const botonFormacion = t.closest('[data-formacion]');
+    if (botonFormacion) {
+      const formacion = FORMACIONES[botonFormacion.dataset.formacion] || {};
+      MUSICOS.forEach((m) => fijarCantidad(m.id, formacion[m.id] || 0));
+      actualizar();
+    }
+  });
+
+  $('#formulario-presupuesto').addEventListener('submit', (e) => e.preventDefault());
+
+  // Enviar por WhatsApp: si falta fecha, hora o lugar, se indica y se lleva al primer campo vacío
+  $('[data-enviar]').addEventListener('click', (e) => {
+    const faltan = camposFaltantes();
+    if (!faltan.length) return;
+    e.preventDefault();
+    estado.intentoEnvio = true;
+    actualizar();
+    const primero = $(`[data-campo="${faltan[0]}"]`);
+    primero.scrollIntoView({ behavior: reducirMovimiento.matches ? 'auto' : 'smooth', block: 'center' });
+    primero.focus({ preventScroll: true });
+  });
+
+  actualizar();
+})();

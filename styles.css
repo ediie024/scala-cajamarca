@@ -1,0 +1,2025 @@
+/* ==========================================================================
+   Agrupación Musical Scala · Hoja de estilos
+   Paleta tomada del logo (azul Scala) y del oro viejo de la proforma 2026.
+   ========================================================================== */
+
+:root {
+  /* Color */
+  --noche: #141c3f;        /* azul profundo: cabecera y pie */
+  --azul: #233160;         /* azul exacto del emblema */
+  --azul-medio: #33457e;
+  --niebla: #e8ebf4;       /* tinte claro del azul */
+  --porcelana: #f5f6fa;    /* fondo frío, no crema */
+  --papel: #ffffff;
+  --tinta: #1a2042;
+  --pizarra: #555c78;
+  --oro: #b8955a;
+  --oro-claro: #d9bf8c;    /* oro sobre azul (contraste AA) */
+  --oro-oscuro: #80622c;   /* oro sobre blanco (contraste AA) */
+  --linea: rgba(26, 32, 66, 0.34);
+  --linea-tenue: rgba(26, 32, 66, 0.12);
+
+  /* Tipografía */
+  --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --sans: "Jost", "Futura", "Avenir Next", system-ui, sans-serif;
+
+  --alto-cabecera: 4.25rem;
+  --ancho: 72rem;
+}
+
+/* --- Base ---------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--tinta);
+  background: var(--porcelana);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 3px;
+}
+
+.contenedor {
+  width: min(100% - 2.5rem, var(--ancho));
+  margin-inline: auto;
+}
+
+.visualmente-oculto {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.saltar {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--oro-claro);
+  color: var(--noche);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.saltar:focus {
+  top: 1rem;
+}
+
+/* --- Botones ------------------------------------------------------------- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  font: 500 1rem/1.2 var(--sans);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.boton--oro {
+  background: var(--oro-claro);
+  color: var(--noche);
+}
+
+.boton--oro:hover {
+  background: #e7d3a8;
+}
+
+.boton--contorno {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+
+.boton--contorno:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.boton--pequeno {
+  min-height: 2.5rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.95rem;
+}
+
+/* --- Cabecera ------------------------------------------------------------ */
+
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--noche);
+  color: #fff;
+  border-bottom: 1px solid rgba(217, 191, 140, 0.18);
+}
+
+.cabecera__interior {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: var(--alto-cabecera);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-right: auto;
+  text-decoration: none;
+}
+
+.marca__cinta {
+  width: auto;
+  height: 2.6rem;
+}
+
+.marca__logotipo {
+  width: auto;
+  height: 2.35rem;
+}
+
+.navegacion__lista {
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navegacion__lista a {
+  font-size: 0.975rem;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.navegacion__lista a:hover {
+  color: #fff;
+  border-bottom-color: var(--oro-claro);
+}
+
+.navegacion__boton {
+  display: none;
+}
+
+/* --- Portada ------------------------------------------------------------- */
+
+/* Composición centrada, como la portada de una partitura: la cinta cuelga
+   desde arriba, debajo el logotipo, el título y el subtítulo "para voces…" */
+.portada {
+  position: relative;
+  overflow: hidden;
+  background: var(--azul);
+  color: #fff;
+  text-align: center;
+  min-height: calc(100svh - var(--alto-cabecera));
+  padding: 0 0 clamp(6.5rem, 10vw, 8.5rem);
+}
+
+.portada__composicion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.portada__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 46rem;
+  margin-top: clamp(1.75rem, 4.5vh, 3rem);
+  transform: translateY(calc(var(--desplazamiento, 0) * 40px));
+}
+
+.portada h1 {
+  max-width: 15em;
+  font-size: clamp(2rem, 1.1rem + 2.6vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+
+.portada__subtitulo {
+  margin-top: 0.85rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.7rem);
+  color: var(--oro-claro);
+}
+
+.portada__intro {
+  max-width: 35rem;
+  margin-top: 1.4rem;
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.portada__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.875rem;
+  margin-top: 2.25rem;
+}
+
+/* El texto entra cuando el logo ya está casi completo */
+.portada__texto > * {
+  animation: subir 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: 1.7s;
+}
+
+.portada__texto > :nth-child(2) { animation-delay: 1.82s; }
+.portada__texto > :nth-child(3) { animation-delay: 1.94s; }
+.portada__texto > :nth-child(4) { animation-delay: 2.06s; }
+
+/* --- Logo animado -------------------------------------------------------- */
+
+.logo-animado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(calc(var(--desplazamiento, 0) * 90px));
+  opacity: calc(1 - var(--desplazamiento, 0) * 0.75);
+}
+
+.logo-animado svg {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+
+.logo-animado__cinta {
+  width: clamp(54px, min(6.4vw, 8.4vh), 84px);
+}
+
+.logo-animado__palabra {
+  width: clamp(260px, min(40vw, 46vh), 500px);
+  margin-top: clamp(1.25rem, 3.5vh, 2.4rem);
+}
+
+.logo-animado .relleno,
+.logo-animado .letra path {
+  fill: #fff;
+}
+
+/* Contornos dorados que se dibujan antes de que aparezca el relleno */
+.logo-animado .trazo {
+  fill: none;
+  stroke: var(--oro-claro);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.logo-animado__cinta .trazo {
+  stroke-width: 6;
+}
+
+/* 1. La cinta: se dibuja su contorno y luego se llena */
+.logo-animado__cinta .trazo {
+  animation:
+    dibujar 1.35s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+    apagar 0.7s ease forwards;
+  animation-delay: calc(0.15s + var(--i) * 60ms), 1.45s;
+}
+
+.logo-animado__cinta .relleno {
+  opacity: 0;
+  animation: aparecer 0.8s ease forwards 1.05s;
+}
+
+/* 2. La floritura se despliega */
+.floritura .trazo {
+  animation:
+    dibujar 1.4s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+    apagar 0.7s ease forwards;
+  animation-delay: calc(0.45s + var(--i) * 90ms), 1.85s;
+}
+
+.floritura .relleno {
+  opacity: 0;
+  animation: aparecer 0.8s ease forwards 1.4s;
+}
+
+/* 3. Las letras de "Scala" suben una tras otra */
+.logo-animado .letra {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: letra-sube 1.05s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(0.95s + var(--i) * 95ms);
+}
+
+/* 4. "Grupo Musical" se escribe de izquierda a derecha */
+.grupo .trazo {
+  animation:
+    dibujar 0.9s cubic-bezier(0.45, 0, 0.25, 1) forwards,
+    apagar 0.6s ease forwards;
+  animation-delay: calc(1.45s + var(--i) * 70ms), 2.75s;
+}
+
+.grupo .relleno {
+  clip-path: inset(-10% 100% -10% 0);
+  animation: escribir 1.15s cubic-bezier(0.45, 0, 0.25, 1) forwards 2s;
+}
+
+/* 5. Un destello dorado recorre "Scala" al final */
+.brillo stop {
+  stop-color: var(--oro-claro);
+}
+
+.brillo__banda {
+  opacity: 0;
+  animation: destello 1.5s cubic-bezier(0.45, 0, 0.25, 1) forwards 3s;
+}
+
+/* Pentagrama que cruza la parte baja de la portada */
+.pentagrama-portada {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(2.5rem, 5vw, 3.75rem);
+  height: 41px;
+}
+
+.pentagrama-portada__linea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--n) * 10px);
+  height: 1px;
+  background: rgba(217, 191, 140, 0.4);
+  transform-origin: left center;
+  animation: trazar 1.8s cubic-bezier(0.65, 0.05, 0.25, 1) both;
+  animation-delay: calc(var(--n) * 90ms + 0.3s);
+}
+
+.pentagrama-portada__compas {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 41px;
+  background: rgba(217, 191, 140, 0.4);
+  transform-origin: top center;
+  animation: trazar-vertical 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.pentagrama-portada__compas:nth-of-type(6) { animation-delay: 1.3s; }
+.pentagrama-portada__compas:nth-of-type(7) { animation-delay: 1.45s; }
+.pentagrama-portada__compas:nth-of-type(8) { animation-delay: 1.6s; }
+
+@keyframes dibujar {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes apagar {
+  to { opacity: 0; }
+}
+
+@keyframes letra-sube {
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes escribir {
+  to { clip-path: inset(-10% -2% -10% 0); }
+}
+
+@keyframes destello {
+  0% { opacity: 0; transform: translateX(0); }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(900px); }
+}
+
+@keyframes trazar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes trazar-vertical {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- Secciones ----------------------------------------------------------- */
+
+.seccion {
+  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+  scroll-margin-top: var(--alto-cabecera);
+}
+
+.seccion--porcelana {
+  background: var(--porcelana);
+}
+
+.seccion--papel {
+  background: var(--papel);
+}
+
+.seccion__cabeza {
+  max-width: 40rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.seccion__cabeza h2,
+.ensamble__intro h2 {
+  font-size: clamp(2.15rem, 1.5rem + 2.3vw, 3.3rem);
+  color: var(--azul);
+}
+
+.seccion__cabeza p {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  color: var(--pizarra);
+}
+
+/* --- Servicios ----------------------------------------------------------- */
+
+.servicios {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+}
+
+.servicio {
+  padding-inline: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.servicio:first-child {
+  padding-left: 0;
+}
+
+/* Doble barra de compás entre las dos columnas */
+.servicio + .servicio {
+  position: relative;
+}
+
+.servicio + .servicio::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-left: 5px double var(--oro);
+  transform-origin: top center;
+}
+
+.servicio h3 {
+  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.85rem);
+  color: var(--azul);
+}
+
+.servicio__lista {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.servicio__lista--columnas {
+  columns: 2;
+  column-gap: 2.5rem;
+}
+
+.servicio__lista li {
+  position: relative;
+  padding: 0.55rem 0 0.55rem 1.4rem;
+  break-inside: avoid;
+}
+
+.servicio__lista li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--linea-tenue);
+  transform-origin: left center;
+}
+
+/* Viñeta: una cabeza de nota */
+.servicio__lista li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 1.05rem;
+  width: 0.62rem;
+  height: 0.46rem;
+  border-radius: 50%;
+  background: var(--oro);
+  transform: rotate(-22deg);
+}
+
+.servicio__nota {
+  margin-top: 1.5rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--pizarra);
+}
+
+/* --- Ensamble (página de instrumentación) -------------------------------- */
+
+.ensamble {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.ensamble__intro {
+  position: sticky;
+  top: calc(var(--alto-cabecera) + 2rem);
+}
+
+.ensamble__intro p {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  color: var(--pizarra);
+}
+
+.ensamble__intro .ensamble__nota {
+  margin-top: 1.5rem;
+  font-size: 0.925rem;
+  font-style: italic;
+}
+
+.familia {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.9rem 0;
+}
+
+.familia__nombre {
+  padding-top: 0.55rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.25;
+  color: var(--oro-oscuro);
+}
+
+/* Corchete de sistema que agrupa a cada familia */
+.familia__lista {
+  margin: 0;
+  padding: 0.35rem 0 0.35rem 1.25rem;
+  list-style: none;
+  border-left: 1.5px solid var(--azul);
+  border-radius: 14px 0 0 14px;
+}
+
+.familia__lista li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+}
+
+.instrumento {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+}
+
+.instrumento::after {
+  content: "";
+  flex: 1;
+  min-width: 1.5rem;
+  margin-left: 0.75rem;
+  border-bottom: 1px dotted rgba(26, 32, 66, 0.38);
+  transform: translateY(-0.28em);
+}
+
+.integrante {
+  text-align: right;
+  color: var(--pizarra);
+}
+
+.integrante small {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--oro-oscuro);
+}
+
+/* --- Calculadora --------------------------------------------------------- */
+
+.calculadora {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22.5rem;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.partitura {
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  background: var(--papel);
+  box-shadow: 0 1px 2px rgba(20, 28, 63, 0.06), 0 24px 60px -32px rgba(20, 28, 63, 0.35);
+}
+
+.paso {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.paso + .paso {
+  margin-top: 3rem;
+}
+
+.paso__titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+  padding: 0;
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  color: var(--azul);
+}
+
+/* Marca de ensayo: el número enmarcado de las partituras */
+.ensayo {
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 1.5px solid var(--azul);
+  font: 600 1.05rem/1 var(--serif);
+}
+
+/* Celebraciones */
+.celebraciones {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.grupo-celebracion__titulo {
+  margin-bottom: 0.6rem;
+  font-size: 0.925rem;
+  color: var(--pizarra);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  position: relative;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover span {
+  border-color: var(--azul);
+}
+
+.chip input:checked + span {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #fff;
+}
+
+.chip input:focus-visible + span {
+  outline: 2px solid var(--oro);
+  outline-offset: 2px;
+}
+
+/* Duración */
+.duracion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px dashed var(--linea-tenue);
+}
+
+.duracion[hidden] {
+  display: none;
+}
+
+.duracion__etiqueta {
+  font-weight: 500;
+}
+
+.duracion__ayuda {
+  font-size: 0.925rem;
+  color: var(--pizarra);
+}
+
+.contador {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+}
+
+.contador button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: none;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--azul);
+  cursor: pointer;
+}
+
+.contador button:hover:not(:disabled) {
+  background: var(--niebla);
+}
+
+.contador button:disabled {
+  color: var(--linea);
+  cursor: default;
+}
+
+.contador output {
+  min-width: 5.25rem;
+  text-align: center;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.contador--pequeno button {
+  width: 2rem;
+  height: 2rem;
+}
+
+.contador--pequeno output {
+  min-width: 1.75rem;
+}
+
+/* Formaciones sugeridas */
+.formaciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.formaciones button {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.925rem;
+  font-weight: 500;
+  color: var(--azul);
+  background: var(--niebla);
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.formaciones button:hover {
+  border-color: var(--azul);
+}
+
+.formaciones .formaciones__limpiar {
+  background: none;
+  color: var(--pizarra);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.formaciones .formaciones__limpiar:hover {
+  border-color: transparent;
+  color: var(--tinta);
+}
+
+.formaciones__ayuda {
+  margin: 0.85rem 0 1.25rem;
+  font-size: 0.925rem;
+  color: var(--pizarra);
+}
+
+/* Sistema de pentagramas: el corchete reúne a todos los instrumentos */
+.sistema {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 0.85rem;
+  list-style: none;
+  border-left: 3px solid var(--azul);
+}
+
+.sistema::before,
+.sistema::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  width: 0.9rem;
+  height: 0.55rem;
+  border: 0 solid var(--azul);
+}
+
+.sistema::before {
+  top: -0.5rem;
+  border-top-width: 2.5px;
+  border-left-width: 3px;
+  border-top-left-radius: 0 0;
+  transform: skewY(-18deg);
+}
+
+.sistema::after {
+  bottom: -0.5rem;
+  border-bottom-width: 2.5px;
+  border-left-width: 3px;
+  transform: skewY(18deg);
+}
+
+.fila {
+  position: relative;
+}
+
+.fila__check {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fila__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(9.5rem, 12rem) minmax(0, 1fr) 7rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 3px;
+  transition: background-color 0.2s ease;
+}
+
+label.fila__cuerpo {
+  cursor: pointer;
+}
+
+label.fila__cuerpo:hover {
+  background: var(--porcelana);
+}
+
+.fila.is-activa .fila__cuerpo {
+  background: var(--niebla);
+}
+
+.fila__check:focus-visible + .fila__cuerpo {
+  outline: 2px solid var(--oro);
+  outline-offset: 1px;
+}
+
+.fila__nombre {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.2;
+  color: var(--pizarra);
+}
+
+.fila__nombre small {
+  display: block;
+  margin-top: 0.15rem;
+  font: 400 0.8rem/1.3 var(--sans);
+  color: var(--pizarra);
+}
+
+.fila.is-activa .fila__nombre {
+  color: var(--azul);
+}
+
+/* Indicador: cabeza de nota vacía (sin elegir) o llena (elegido) */
+.fila__indicador {
+  flex: none;
+  width: 0.95rem;
+  height: 0.72rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.6px var(--azul);
+  transform: rotate(-22deg);
+  transition: background-color 0.2s ease;
+}
+
+.fila.is-activa .fila__indicador {
+  background: var(--azul);
+}
+
+.fila__precio {
+  text-align: right;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--pizarra);
+  font-variant-numeric: tabular-nums;
+}
+
+.fila__precio small {
+  display: block;
+  font-size: 0.78rem;
+}
+
+.fila.is-activa .fila__precio {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.fila.is-activa .fila__precio small {
+  font-weight: 400;
+}
+
+.fila__precio .contador {
+  margin-top: 0.35rem;
+  background: var(--papel);
+}
+
+/* Pentagrama de cada instrumento */
+.pentagrama {
+  position: relative;
+  height: 64px;
+}
+
+.pentagrama__lineas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 16px;
+  height: 33px;
+  background: repeating-linear-gradient(to bottom, var(--linea) 0 1px, transparent 1px 8px);
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.fila.is-activa .pentagrama__lineas {
+  opacity: 1;
+}
+
+.pentagrama::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 16px;
+  width: 1px;
+  height: 33px;
+  background: var(--linea);
+}
+
+/* Las notas entran una tras otra al elegir el instrumento (también al cambiar el número de voces) */
+.nota {
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 64px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.fila.is-activa .nota {
+  opacity: 1;
+  animation: nota-entra 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+@keyframes nota-entra {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+.cabeza {
+  position: absolute;
+  left: 0;
+  width: 10px;
+  height: 7.6px;
+  margin-top: -3.8px;
+  border-radius: 50%;
+  background: var(--azul);
+  transform: rotate(-22deg);
+}
+
+.cabeza--blanca {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.7px var(--azul);
+}
+
+.plica {
+  position: absolute;
+  width: 1.2px;
+  background: var(--azul);
+}
+
+.plica--arriba {
+  left: 8.9px;
+}
+
+.plica--abajo {
+  left: 0.3px;
+}
+
+.linea-adicional {
+  position: absolute;
+  left: -3px;
+  width: 16px;
+  height: 1px;
+  background: var(--linea);
+}
+
+/* Detalles */
+.detalles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem 1.5rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+
+.campo--ancho {
+  grid-column: 1 / -1;
+}
+
+.campo__etiqueta {
+  font-weight: 500;
+}
+
+.campo__error {
+  font-size: 0.875rem;
+  color: #a3322a;
+}
+
+.campo input[aria-invalid="true"] {
+  border-color: #a3322a;
+}
+
+.campo input::placeholder {
+  color: rgba(85, 92, 120, 0.7);
+}
+
+.campo__opcional {
+  font-weight: 400;
+  color: var(--pizarra);
+}
+
+.campo input[type="text"],
+.campo input[type="date"],
+.campo input[type="time"],
+.campo input[type="number"] {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 1rem;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+}
+
+.campo input:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 0;
+  border-color: var(--azul);
+}
+
+.campo--en-linea {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+  padding-left: 1.9rem;
+}
+
+.campo--en-linea[hidden] {
+  display: none;
+}
+
+.campo--en-linea input[type="number"] {
+  width: 5.5rem;
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.opcion,
+.casilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.opcion {
+  padding: 0.55rem 1rem 0.55rem 0.8rem;
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+}
+
+.opcion:has(input:checked) {
+  border-color: var(--azul);
+  background: var(--niebla);
+}
+
+.opcion input,
+.casilla input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--azul);
+}
+
+/* Resumen */
+.resumen {
+  position: sticky;
+  top: calc(var(--alto-cabecera) + 1.5rem);
+  padding: 1.85rem 1.75rem 1.6rem;
+  background: var(--azul);
+  color: #fff;
+}
+
+.resumen h3 {
+  font-size: 1.6rem;
+}
+
+.resumen__evento {
+  display: grid;
+  gap: 0.35rem;
+  margin: 1.1rem 0 0;
+  padding: 0.85rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.resumen__evento div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.925rem;
+}
+
+.resumen__evento dt {
+  flex: none;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.resumen__evento dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.resumen__evento .por-indicar {
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.resumen__aviso {
+  margin-top: 1rem;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--oro-claro);
+  background: rgba(217, 191, 140, 0.14);
+  border-radius: 2px;
+}
+
+.resumen__aviso[hidden] {
+  display: none;
+}
+
+.resumen__contexto {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.resumen__lineas {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resumen__lineas li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.resumen__lineas small {
+  display: block;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.resumen__lineas .resumen__monto {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.resumen__lineas .resumen__vacio {
+  display: block;
+  border-bottom: 0;
+  padding: 0.9rem 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Doble barra final antes del total */
+.resumen__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 4px double var(--oro-claro);
+}
+
+.resumen__total span {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.resumen__total output {
+  font-family: var(--serif);
+  font-size: 2.3rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--oro-claro);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.resumen__pendientes {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resumen__pendientes li {
+  position: relative;
+  padding: 0.3rem 0 0.3rem 1.1rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.resumen__pendientes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.78rem;
+  width: 0.45rem;
+  height: 0.34rem;
+  border-radius: 50%;
+  background: var(--oro-claro);
+  transform: rotate(-22deg);
+}
+
+.resumen__enviar {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.resumen__legal {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.barra-total {
+  display: none;
+}
+
+.aviso-noscript {
+  margin-bottom: 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--niebla);
+}
+
+/* --- Condiciones --------------------------------------------------------- */
+
+.condiciones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.condicion h3 {
+  position: relative;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.8rem;
+  font-size: 1.45rem;
+  color: var(--azul);
+}
+
+.condicion h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--oro);
+  transform-origin: left center;
+}
+
+.condicion p {
+  color: var(--pizarra);
+}
+
+/* --- Contacto y pie ------------------------------------------------------ */
+
+.contacto {
+  padding: clamp(4.5rem, 9vw, 7rem) 0 2rem;
+  background: var(--noche);
+  color: #fff;
+  scroll-margin-top: var(--alto-cabecera);
+}
+
+.contacto__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+}
+
+.contacto h2 {
+  font-size: clamp(2.15rem, 1.5rem + 2.3vw, 3.3rem);
+}
+
+.contacto__director {
+  margin-top: 0.8rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--oro-claro);
+}
+
+.contacto__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  margin-top: 2rem;
+}
+
+.contacto__datos {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.contacto__datos div {
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.contacto__datos dt {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.contacto__datos dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+
+.contacto__datos a {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(217, 191, 140, 0.4);
+  transition: border-color 0.2s ease;
+}
+
+.contacto__datos a:hover {
+  border-bottom-color: var(--oro-claro);
+}
+
+/* Pentagrama final con doble barra y "Fine" */
+.fine {
+  position: relative;
+  height: 41px;
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+}
+
+.fine__linea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(217, 191, 140, 0.32);
+}
+
+.fine__linea:nth-child(1) { top: 0; }
+.fine__linea:nth-child(2) { top: 10px; }
+.fine__linea:nth-child(3) { top: 20px; }
+.fine__linea:nth-child(4) { top: 30px; }
+.fine__linea:nth-child(5) { top: 40px; }
+
+.fine__barra {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 11px;
+  height: 41px;
+  border-left: 1px solid rgba(217, 191, 140, 0.6);
+  border-right: 5px solid rgba(217, 191, 140, 0.6);
+}
+
+.fine__texto {
+  position: absolute;
+  right: 0;
+  top: -2rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--oro-claro);
+}
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.pie__logotipo {
+  width: auto;
+  height: 2.6rem;
+  opacity: 0.85;
+}
+
+/* --- Animaciones al desplazarse ------------------------------------------
+   Solo se ocultan si hay JavaScript (clase .js en <html>); sin él, todo se ve.
+   Cada sección se "graba" como una partitura: líneas que se trazan, corchetes
+   que bajan, notas que caen en su lugar. */
+
+.js [data-revelar] {
+  transition:
+    opacity 0.9s ease,
+    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    clip-path 1.2s cubic-bezier(0.77, 0, 0.18, 1);
+  transition-delay: var(--retraso, 0s);
+}
+
+.js [data-revelar]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+/* Títulos: aparecen como si se escribieran de izquierda a derecha */
+.js [data-revelar="titulo"] {
+  clip-path: inset(-0.25em -0.3em -0.35em 0);
+}
+
+.js [data-revelar="titulo"]:not(.is-visible) {
+  transform: translateX(-10px);
+  clip-path: inset(-0.25em 100% -0.35em 0);
+}
+
+/* Contenedores cuyo contenido anima por dentro: no se desplazan ellos mismos */
+.js [data-revelar="servicios"]:not(.is-visible),
+.js [data-revelar="instrumentacion"]:not(.is-visible),
+.js [data-revelar="partitura"]:not(.is-visible),
+.js [data-revelar="condiciones"]:not(.is-visible),
+.js [data-revelar="fine"]:not(.is-visible),
+.js [data-revelar="lista"]:not(.is-visible) {
+  opacity: 1;
+  transform: none;
+}
+
+/* Elementos escalonados (listas, familias, columnas) */
+.js [data-escalonar] > * {
+  transition:
+    opacity 0.7s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--retraso, 0s) + var(--n, 0) * 75ms + 0.1s);
+}
+
+.js [data-revelar][data-escalonar]:not(.is-visible) > *,
+.js [data-revelar]:not(.is-visible) [data-escalonar] > * {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* Servicios: las cabezas de nota caen sobre su línea, que se traza */
+.js .servicio__lista li::before {
+  transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+  transition-delay: calc(var(--n, 0) * 75ms + 0.35s);
+}
+
+.js [data-revelar]:not(.is-visible) .servicio__lista li::before {
+  transform: rotate(-22deg) scale(0);
+}
+
+.js .servicio__lista li::after {
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--n, 0) * 75ms + 0.15s);
+}
+
+.js [data-revelar]:not(.is-visible) .servicio__lista li::after {
+  transform: scaleX(0);
+}
+
+.js .servicio + .servicio::before {
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
+}
+
+.js [data-revelar]:not(.is-visible) .servicio + .servicio::before {
+  transform: scaleY(0);
+}
+
+/* Ensamble: cada corchete baja y los puntos guía se extienden */
+.js .familia__lista {
+  transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--n, 0) * 140ms + 0.1s);
+  clip-path: inset(-1rem -1rem -1rem -2rem);
+}
+
+.js [data-revelar]:not(.is-visible) .familia__lista {
+  clip-path: inset(-1rem -1rem 100% -2rem);
+}
+
+.js .instrumento::after {
+  transform-origin: left center;
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--n, 0) * 140ms + 0.45s);
+}
+
+.js [data-revelar]:not(.is-visible) .instrumento::after {
+  transform: translateY(-0.28em) scaleX(0);
+}
+
+/* Calculadora: el corchete del sistema baja y los pentagramas se trazan */
+.js .sistema {
+  transition: border-color 0.6s ease;
+}
+
+.js .sistema::before,
+.js .sistema::after {
+  transition: opacity 0.4s ease 0.9s;
+}
+
+.js [data-revelar]:not(.is-visible) .sistema {
+  border-left-color: transparent;
+}
+
+.js [data-revelar]:not(.is-visible) .sistema::before,
+.js [data-revelar]:not(.is-visible) .sistema::after {
+  opacity: 0;
+}
+
+.js .fila {
+  transition: opacity 0.6s ease;
+  transition-delay: calc(var(--fila, 0) * 80ms + 0.1s);
+}
+
+.js [data-revelar]:not(.is-visible) .fila {
+  opacity: 0;
+}
+
+.js .pentagrama__lineas {
+  transform-origin: left center;
+  transition:
+    opacity 0.3s ease,
+    transform 1.3s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--fila, 0) * 80ms + 0.2s);
+}
+
+.js [data-revelar]:not(.is-visible) .pentagrama__lineas {
+  transform: scaleX(0);
+}
+
+/* Condiciones: la línea dorada bajo cada título se traza */
+.js .condicion h3::after {
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--n, 0) * 120ms + 0.25s);
+}
+
+.js [data-revelar]:not(.is-visible) .condicion h3::after {
+  transform: scaleX(0);
+}
+
+/* Pie: pentagrama final con doble barra y "Fine" */
+.js .fine__linea {
+  transform-origin: left center;
+  transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--n, 0) * 90ms);
+}
+
+.js .fine__barra {
+  transform-origin: top center;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.5s;
+}
+
+.js .fine__texto {
+  transition: opacity 0.8s ease 1.9s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.9s;
+}
+
+.js [data-revelar]:not(.is-visible) .fine__linea {
+  transform: scaleX(0);
+}
+
+.js [data-revelar]:not(.is-visible) .fine__barra {
+  transform: scaleY(0);
+}
+
+.js [data-revelar]:not(.is-visible) .fine__texto {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* Cabecera: la marca aparece cuando el logo grande de la portada sale de vista */
+.js .marca {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.js .cabecera.con-marca .marca {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.cabecera {
+  transition: box-shadow 0.4s ease;
+}
+
+.cabecera.con-marca {
+  box-shadow: 0 10px 30px -18px rgba(8, 12, 32, 0.7);
+}
+
+/* Destello sutil al pasar el cursor sobre los botones dorados */
+.boton--oro {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.boton--oro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-110%);
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.boton--oro:hover::after {
+  transform: translateX(110%);
+}
+
+/* --- Adaptación a pantallas medianas y pequeñas -------------------------- */
+
+@media (max-width: 1020px) {
+  .calculadora {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resumen {
+    position: static;
+    scroll-margin-top: calc(var(--alto-cabecera) + 1rem);
+  }
+
+  .barra-total {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: -0.5rem;
+    padding: 0.85rem 1.25rem;
+    background: var(--noche);
+    color: #fff;
+    box-shadow: 0 -10px 30px -12px rgba(20, 28, 63, 0.45);
+  }
+
+  .barra-total strong {
+    margin-left: 0.35rem;
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--oro-claro);
+  }
+
+  .barra-total a {
+    font-size: 0.925rem;
+    color: #fff;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (max-width: 860px) {
+  .navegacion__boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.6rem;
+    background: none;
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .navegacion__icono,
+  .navegacion__icono::before,
+  .navegacion__icono::after {
+    display: block;
+    width: 1.1rem;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  .navegacion__icono {
+    position: relative;
+  }
+
+  .navegacion__icono::before,
+  .navegacion__icono::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .navegacion__icono::before { top: -5px; }
+  .navegacion__icono::after { top: 5px; }
+
+  .navegacion__lista {
+    position: absolute;
+    top: var(--alto-cabecera);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 1.25rem 1.25rem;
+    background: var(--noche);
+    border-bottom: 1px solid rgba(217, 191, 140, 0.18);
+  }
+
+  .navegacion__lista.is-abierta {
+    display: flex;
+  }
+
+  .navegacion__lista a {
+    display: block;
+    padding: 0.85rem 0;
+    font-size: 1.05rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .cabecera__interior {
+    gap: 0.75rem;
+  }
+
+  .servicios {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .servicio,
+  .servicio:first-child {
+    padding: 0;
+  }
+
+  .servicio + .servicio {
+    padding-top: 2.5rem;
+  }
+
+  .servicio + .servicio::before {
+    right: 0;
+    bottom: auto;
+    border-left: 0;
+    border-top: 5px double var(--oro);
+    transform-origin: left center;
+  }
+
+  .js [data-revelar]:not(.is-visible) .servicio + .servicio::before {
+    transform: scaleX(0);
+  }
+
+  .ensamble {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ensamble__intro {
+    position: static;
+  }
+
+  .condiciones {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contacto__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .marca__logotipo {
+    height: 2rem;
+  }
+
+  .marca__cinta {
+    height: 2.25rem;
+  }
+
+  .cabecera__whatsapp {
+    display: none;
+  }
+
+  .portada__intro {
+    font-size: 1.05rem;
+  }
+
+  .portada__acciones .boton {
+    flex: 1 1 100%;
+  }
+
+  .servicio__lista--columnas {
+    columns: 1;
+  }
+
+  .familia {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .familia__nombre {
+    padding-top: 0;
+  }
+
+  .familia__lista li {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .instrumento::after {
+    display: none;
+  }
+
+  .integrante {
+    text-align: left;
+  }
+
+  /* Cada fila: nombre y precio arriba, pentagrama debajo */
+  .fila__cuerpo {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "nombre precio"
+      "pentagrama pentagrama";
+    gap: 0 0.75rem;
+    padding: 0.6rem 0.6rem 0;
+  }
+
+  .fila__nombre { grid-area: nombre; }
+  .fila__precio { grid-area: precio; }
+  .pentagrama { grid-area: pentagrama; height: 58px; }
+
+  .fila__precio .contador {
+    margin-top: 0.3rem;
+  }
+
+  .detalles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .campo--en-linea {
+    padding-left: 0;
+  }
+
+  .resumen {
+    padding: 1.6rem 1.25rem 1.4rem;
+  }
+
+  .contacto__acciones .boton {
+    flex: 1 1 auto;
+  }
+}
+
+/* --- Movimiento reducido ------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
