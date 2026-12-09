@@ -619,8 +619,9 @@ label.fila__cuerpo:active {
 .palabra {
   display: inline-block;
   overflow: hidden;
-  padding: 0 0.04em 0.14em;
-  margin: 0 -0.04em -0.14em;
+  /* Aire arriba para las tildes de las mayúsculas (EUCARISTÍAS): sin él, el recorte las corta */
+  padding: 0.16em 0.04em 0.14em;
+  margin: -0.16em -0.04em -0.14em;
   vertical-align: top;
 }
 
