@@ -367,8 +367,8 @@ label.fila__cuerpo:active {
 
 /* --- Portada ------------------------------------------------------------- */
 
-/* Composición centrada, como la portada de una partitura: la cinta cuelga
-   desde arriba, debajo el logotipo, el título y el subtítulo "para voces…" */
+/* Composición centrada, como la portada de una partitura: arriba el logotipo,
+   debajo el título y el subtítulo "para voces…" */
 .portada {
   position: relative;
   overflow: hidden;
