@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Proforma musical 2026 | Agrupación Musical Scala</title>
+<!--
+  Proforma que se descarga desde la web (assets/proforma-scala-2026.pdf).
+  Se edita aquí y se genera con:  node fuentes/proforma/generar.mjs
+  Mismo lenguaje que la web y el repertorio: azul de la marca, oro viejo,
+  Bodoni Moda para títulos y Jost para el texto. Cada .pagina mide exactamente A4.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+
+  :root {
+    --azul: #233160;
+    --tinta: #1a2042;
+    --texto: #3b4266;
+    --suave: #6a7090;
+    --oro: #b8955a;
+    --oro-titulo: #8c6c36;
+    --oro-claro: #d9bf8c;
+    --crema: #f6f1e7;
+    --linea: #e6dfcf;
+    --serif: "Bodoni Moda", Georgia, serif;
+    --sans: "Jost", "Futura", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-family: var(--sans);
+    font-size: 9.4pt;
+    line-height: 1.5;
+    color: var(--texto);
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+  strong { font-weight: 600; color: var(--tinta); }
+
+  /* --- Página A4 ------------------------------------------------------- */
+
+  .pagina {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    padding: 14mm 17mm 20mm;
+    overflow: hidden;
+    break-after: page;
+  }
+
+  .pagina:last-child { break-after: auto; }
+
+  /* El generador comprueba que nada se salga de aquí */
+  .pagina__cuerpo {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .pie {
+    position: absolute;
+    left: 17mm;
+    right: 17mm;
+    bottom: 9mm;
+    text-align: center;
+    font-size: 7.4pt;
+    font-style: italic;
+    color: var(--suave);
+  }
+
+  .pie .punto { margin: 0 1.6mm; color: var(--oro); }
+
+  /* --- Encabezado ------------------------------------------------------ */
+
+  .encabezado {
+    padding-bottom: 4.5mm;
+    border-bottom: 1pt solid var(--oro);
+    text-align: center;
+  }
+
+  .encabezado img {
+    display: block;
+    width: 64mm;
+    height: auto;
+    margin: 0 auto 4.5mm;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20pt;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: var(--azul);
+  }
+
+  .encabezado__bajada {
+    margin-top: 1.4mm;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 11pt;
+    color: var(--oro-titulo);
+  }
+
+  .encabezado__bajada .punto { margin: 0 1.8mm; }
+
+  /* --- Secciones ------------------------------------------------------- */
+
+  .seccion { margin-top: 6.5mm; }
+  .seccion--primera { margin-top: 5.5mm; }
+
+  h2 {
+    margin-bottom: 3mm;
+    padding-bottom: 1.6mm;
+    border-bottom: 0.5pt solid var(--linea);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 12.5pt;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    color: var(--oro-titulo);
+  }
+
+  .nota {
+    margin-top: 1.8mm;
+    font-size: 7.8pt;
+    font-style: italic;
+    color: var(--suave);
+  }
+
+  .nota + .nota { margin-top: 0.6mm; }
+
+  /* --- Tablas ---------------------------------------------------------- */
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+  }
+
+  thead th {
+    padding: 2.1mm 3mm;
+    background: var(--azul);
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  tbody th,
+  tbody td {
+    padding: 1.75mm 3mm;
+    border-bottom: 0.5pt solid var(--linea);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  tbody th { font-weight: 600; color: var(--tinta); }
+  tbody tr:nth-child(even) { background: var(--crema); }
+
+  .integrantes th:first-child { width: 36%; }
+
+  .tarifas th:first-child { width: 38%; }
+  .tarifas .precio { text-align: center; }
+  .tarifas .rubro2 { font-weight: 600; color: var(--oro-titulo); }
+
+  .tarifas thead th.precio {
+    padding-top: 2mm;
+    padding-bottom: 2mm;
+    line-height: 1.3;
+  }
+
+  .tarifas thead small {
+    display: block;
+    margin-top: 0.6mm;
+    font-size: 7.3pt;
+    font-weight: 400;
+    color: #c9cee0;
+    text-wrap: balance;
+  }
+
+  .llamada { font-size: 0.85em; }
+
+  /* --- Servicios: dos columnas ----------------------------------------- */
+
+  .servicios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2mm;
+  }
+
+  .servicio {
+    padding: 3.8mm 5mm 4.2mm;
+    background: var(--crema);
+    border-top: 0.8pt solid var(--oro);
+  }
+
+  h3 {
+    margin-bottom: 2mm;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 11.5pt;
+    line-height: 1.25;
+    color: var(--azul);
+  }
+
+  .servicio ul { list-style: none; }
+
+  .servicio li {
+    position: relative;
+    padding-left: 5mm;
+    line-height: 1.6;
+  }
+
+  /* Rombo dorado, el mismo del repertorio */
+  .servicio li::before {
+    content: "";
+    position: absolute;
+    left: 0.6mm;
+    top: 0.62em;
+    width: 1.4mm;
+    height: 1.4mm;
+    background: var(--oro);
+    transform: rotate(45deg);
+  }
+
+  .servicio__nota {
+    margin-top: 2.4mm;
+    font-size: 8.4pt;
+    font-style: italic;
+    line-height: 1.55;
+  }
+
+  /* --- Condiciones ----------------------------------------------------- */
+
+  .condiciones {
+    list-style: none;
+    counter-reset: condicion;
+  }
+
+  .condiciones li {
+    position: relative;
+    padding-left: 6mm;
+    counter-increment: condicion;
+  }
+
+  .condiciones li + li { margin-top: 1.4mm; }
+
+  .condiciones li::before {
+    content: counter(condicion) ".";
+    position: absolute;
+    left: 0;
+    font-weight: 600;
+    color: var(--oro-titulo);
+  }
+
+  /* --- Contacto -------------------------------------------------------- */
+
+  .contacto {
+    margin-top: 8mm;
+    padding: 4.2mm 6mm 4.6mm;
+    background: var(--azul);
+    text-align: center;
+    color: #fff;
+  }
+
+  .contacto h2 {
+    margin-bottom: 1.2mm;
+    padding-bottom: 0;
+    border: 0;
+    font-size: 11.5pt;
+    color: var(--oro-claro);
+  }
+
+  .contacto strong { color: #fff; }
+  .contacto p { line-height: 1.6; }
+  .contacto .punto { margin: 0 2.5mm; color: var(--oro); }
+</style>
+</head>
+<body>
+
+<section class="pagina">
+  <div class="pagina__cuerpo">
+    <header class="encabezado">
+      <img src="../../assets/scala-logotipo.svg" alt="Scala Grupo Musical">
+      <h1>PROFORMA MUSICAL 2026</h1>
+      <p class="encabezado__bajada">Agrupación Musical “Scala”<span class="punto">·</span>Cajamarca</p>
+    </header>
+
+    <section class="seccion seccion--primera">
+      <h2>QUIÉNES SOMOS</h2>
+      <p>Somos un grupo de cámara y salón que interpreta música clásica y diversos estilos. Formamos un <strong>ensamble de voces, cuerdas y vientos</strong> integrado por diez músicos adultos.</p>
+    </section>
+
+    <section class="seccion">
+      <h2>NUESTROS INTEGRANTES</h2>
+      <table class="integrantes">
+        <thead>
+          <tr><th scope="col">Instrumento / Voz</th><th scope="col">Integrante</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Violín</th><td>Juan Quiroz Mendoza</td></tr>
+          <tr><th scope="row">Cello (violoncello)</th><td>Sergio Montoya Sáenz</td></tr>
+          <tr><th scope="row">Flauta traversa</th><td>Hugo Vergara Romero</td></tr>
+          <tr><th scope="row">Voz blanca femenina</th><td>Lizeth Collantes Núñez</td></tr>
+          <tr><th scope="row">Voz blanca femenina</th><td>Luciana Collantes Núñez</td></tr>
+          <tr><th scope="row">Voz blanca femenina</th><td>Daniela Collantes Núñez</td></tr>
+          <tr><th scope="row">Soprano</th><td>Karem Núñez del Carpio*</td></tr>
+          <tr><th scope="row">Tenor lírico-dramático</th><td>Juan Martín Velásquez Jave</td></tr>
+          <tr><th scope="row">Tenor lírico ligero y piano</th><td>José Collantes Cubas (Pepe Collantes) — Director musical</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">* Reside en Lima; puede viajar si se desea su participación.</p>
+    </section>
+
+    <section class="seccion">
+      <h2>SERVICIOS</h2>
+      <div class="servicios">
+        <div class="servicio">
+          <h3>I. Acompañamiento de EUCARISTÍAS (MISAS)</h3>
+          <ul>
+            <li>Matrimonios y aniversarios de bodas</li>
+            <li>Defunción y honras</li>
+            <li>Bautizos</li>
+            <li>Primera comunión</li>
+            <li>Confirmación</li>
+            <li>Fiestas patronales</li>
+            <li>Clausuras, aperturas anuales y aniversarios</li>
+            <li>Novenas, entre otras</li>
+          </ul>
+        </div>
+        <div class="servicio">
+          <h3>II. Eventos sociales y conciertos</h3>
+          <ul>
+            <li>Recepciones</li>
+            <li>Matrimonios civiles</li>
+            <li>Pedidas de mano</li>
+            <li>Recitales</li>
+            <li>Conciertos</li>
+          </ul>
+          <p class="servicio__nota">El costo de estos eventos se coordina directamente con el grupo según sus requerimientos; puede ser igual o mayor al de las MISAS.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer class="pie">Agrupación Musical Scala<span class="punto">·</span>Música para EUCARISTÍAS, eventos y conciertos<span class="punto">·</span>976 851 811</footer>
+</section>
+
+<section class="pagina">
+  <div class="pagina__cuerpo">
+    <section class="seccion seccion--primera">
+      <h2>TARIFAS POR INTEGRANTE</h2>
+      <p>Si no desea contratar al grupo completo, puede elegir uno o varios integrantes. Estas son las tarifas individuales:</p>
+      <table class="tarifas" style="margin-top: 3mm">
+        <thead>
+          <tr>
+            <th scope="col">Integrante</th>
+            <th scope="col" class="precio">Rubro 1 — por hora<small>MISAS de honras, bautizos y similares</small></th>
+            <th scope="col" class="precio">Rubro 2<small>MISAS matrimoniales, aniversarios, fiestas patronales y similares</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Violín</th><td class="precio">S/ 100.00</td><td class="precio rubro2">S/ 130.00</td></tr>
+          <tr><th scope="row">Cello (violoncello)</th><td class="precio">S/ 100.00</td><td class="precio rubro2">S/ 130.00</td></tr>
+          <tr><th scope="row">Flauta traversa</th><td class="precio">S/ 100.00 <span class="llamada">¹</span></td><td class="precio rubro2">S/ 130.00</td></tr>
+          <tr><th scope="row">Voz blanca femenina (cada una)</th><td class="precio">S/ 100.00</td><td class="precio rubro2">S/ 130.00</td></tr>
+          <tr><th scope="row">Tenor lírico-dramático</th><td class="precio">S/ 100.00</td><td class="precio rubro2">S/ 130.00</td></tr>
+          <tr><th scope="row">Tenor lírico ligero y piano</th><td class="precio">S/ 150.00 <span class="llamada">²</span></td><td class="precio rubro2">S/ 200.00</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">¹ Incluye clarinete.</p>
+      <p class="nota">² Puede variar según el trabajo a realizar (tipo de EUCARISTÍA y/o evento musical).</p>
+    </section>
+
+    <section class="seccion">
+      <h2>CONDICIONES</h2>
+      <ol class="condiciones">
+        <li><strong>Movilidad:</strong> las tarifas aplican dentro de la ciudad de Cajamarca. Para lugares fuera de la ciudad o alejados se coordinará un monto adicional.</li>
+        <li><strong>Arreglos musicales:</strong> si desea melodías o canciones que no están en nuestro repertorio, es necesario escribir sus partituras; se sumará un costo simbólico por cada arreglo.</li>
+        <li><strong>Adelanto:</strong> una vez firmado el contrato y entregado el adelanto para la EUCARISTÍA o evento musical, dicho monto no es reembolsable.</li>
+      </ol>
+    </section>
+
+    <section class="contacto">
+      <h2>CONTRATACIONES E INFORMES</h2>
+      <p><strong>Pepe Collantes — Director musical</strong></p>
+      <p><a href="https://wa.me/51976851811">Cel. / WhatsApp: 976 851 811</a><span class="punto">·</span><a href="mailto:josecollantes.tenore@gmail.com">josecollantes.tenore@gmail.com</a></p>
+    </section>
+  </div>
+  <footer class="pie">Agrupación Musical Scala<span class="punto">·</span>Música para EUCARISTÍAS, eventos y conciertos<span class="punto">·</span>976 851 811</footer>
+</section>
+
+<script>
+  // Lo llama generar.mjs antes de imprimir: espera fuentes e imagen y comprueba que todo quepa.
+  window.__listo = async () => {
+    await document.fonts.ready;
+    const pedidas = ['600 20px "Bodoni Moda"', 'italic 400 12px "Bodoni Moda"', '400 12px "Jost"', 'italic 400 12px "Jost"', '600 12px "Jost"'];
+    await Promise.all(pedidas.map((f) => document.fonts.load(f)));
+    const cargadas = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, ''));
+    for (const familia of ['Bodoni Moda', 'Jost']) {
+      if (!cargadas.includes(familia)) throw new Error('No cargó la fuente ' + familia + ' (¿sin internet?)');
+    }
+    await Promise.all([...document.images].map((img) => img.decode()));
+
+    const paginas = [...document.querySelectorAll('.pagina__cuerpo')];
+    paginas.forEach((cuerpo, i) => {
+      const sobra = cuerpo.scrollHeight - cuerpo.clientHeight;
+      if (sobra > 1) throw new Error('La página ' + (i + 1) + ' se pasa por ' + sobra + ' px: acorte el texto');
+    });
+    return { paginas: paginas.length, titulo: document.title };
+  };
+</script>
+</body>
+</html>
