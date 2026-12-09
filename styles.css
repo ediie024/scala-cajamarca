@@ -6,7 +6,7 @@
 :root {
   /* Color */
   --noche: #141c3f;        /* azul profundo: cabecera y pie */
-  --azul: #233160;         /* azul exacto del emblema */
+  --azul: #233160;         /* azul exacto de la marca */
   --azul-medio: #33457e;
   --niebla: #e8ebf4;       /* tinte claro del azul */
   --porcelana: #f5f6fa;    /* fondo frío, no crema */
@@ -282,14 +282,9 @@ label.fila__cuerpo:active {
   text-decoration: none;
 }
 
-.marca__cinta {
-  width: auto;
-  height: 2.6rem;
-}
-
 .marca__logotipo {
   width: auto;
-  height: 2.35rem;
+  height: 2.6rem;
 }
 
 .navegacion__lista {
@@ -381,7 +376,11 @@ label.fila__cuerpo:active {
   color: #fff;
   text-align: center;
   min-height: calc(100svh - var(--alto-cabecera));
-  padding: 0 0 clamp(7.25rem, 10vw, 8rem);
+  /* Composición centrada en el alto disponible: el logotipo no queda pegado a la cabecera */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 5vh, 3.5rem) 0 clamp(7.25rem, 10vw, 8rem);
 }
 
 .portada__composicion {
@@ -453,13 +452,8 @@ label.fila__cuerpo:active {
   overflow: visible;
 }
 
-.logo-animado__cinta {
-  width: clamp(54px, min(6.4vw, 8.4vh), 84px);
-}
-
 .logo-animado__palabra {
-  width: clamp(260px, min(40vw, 46vh), 500px);
-  margin-top: clamp(1.25rem, 3.5vh, 2.4rem);
+  width: clamp(280px, min(46vw, 54vh), 580px);
 }
 
 .logo-animado .relleno,
@@ -477,24 +471,7 @@ label.fila__cuerpo:active {
   stroke-dashoffset: 1;
 }
 
-.logo-animado__cinta .trazo {
-  stroke-width: 6;
-}
-
-/* 1. La cinta: se dibuja su contorno y luego se llena */
-.logo-animado__cinta .trazo {
-  animation:
-    dibujar 1.35s var(--ease-in-out) forwards,
-    apagar 0.7s ease forwards;
-  animation-delay: calc(0.15s + var(--i) * 60ms), 1.45s;
-}
-
-.logo-animado__cinta .relleno {
-  opacity: 0;
-  animation: aparecer 0.8s ease forwards 1.05s;
-}
-
-/* 2. La floritura se despliega */
+/* 1. La floritura se despliega */
 .floritura .trazo {
   animation:
     dibujar 1.4s var(--ease-in-out) forwards,
@@ -507,7 +484,7 @@ label.fila__cuerpo:active {
   animation: aparecer 0.8s ease forwards 1.4s;
 }
 
-/* 3. Las letras de "Scala" suben una tras otra */
+/* 2. Las letras de "Scala" suben una tras otra */
 .logo-animado .letra {
   opacity: 0;
   transform: translateY(28px);
@@ -515,7 +492,7 @@ label.fila__cuerpo:active {
   animation-delay: calc(0.95s + var(--i) * 95ms);
 }
 
-/* 4. "Grupo Musical" se escribe de izquierda a derecha */
+/* 3. "Grupo Musical" se escribe de izquierda a derecha */
 .grupo .trazo {
   animation:
     dibujar 0.9s var(--ease-in-out) forwards,
@@ -528,7 +505,7 @@ label.fila__cuerpo:active {
   animation: escribir 1.15s var(--ease-in-out) forwards 2s;
 }
 
-/* 5. Un destello dorado recorre "Scala" al final */
+/* 4. Un destello dorado recorre "Scala" al final */
 .brillo stop {
   stop-color: var(--oro-claro);
 }
@@ -2489,11 +2466,7 @@ label.fila__cuerpo:hover {
   }
 
   .marca__logotipo {
-    height: 2rem;
-  }
-
-  .marca__cinta {
-    height: 2.25rem;
+    height: 2.2rem;
   }
 
   .cabecera__whatsapp {

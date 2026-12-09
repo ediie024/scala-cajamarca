@@ -1,5 +1,5 @@
 // Diseño del PDF del repertorio. Mismo lenguaje visual que la proforma y la web:
-// azul del emblema, oro viejo, Bodoni Moda para títulos y Jost para el texto.
+// azul de la marca, oro viejo, Bodoni Moda para títulos y Jost para el texto.
 // Las páginas miden exactamente A4 también en pantalla, así lo que se mide aquí
 // es lo que Chrome imprime, y los campos rellenables caen sobre sus líneas.
 
@@ -144,8 +144,7 @@ export function plantilla({ AÑO, WHATSAPP, DIRECTOR, MOMENTOS, FOTOS, IDIOMAS }
     margin-bottom: 4mm;
   }
 
-  .marca__emblema { width: 15mm; height: 15mm; }
-  .marca__logotipo { width: 45mm; height: auto; }
+  .marca__logotipo { width: 58mm; height: auto; }
 
   h1 {
     font-family: var(--serif);
@@ -460,7 +459,6 @@ export function plantilla({ AÑO, WHATSAPP, DIRECTOR, MOMENTOS, FOTOS, IDIOMAS }
 <div id="flujo">
   <header class="encabezado">
     <div class="marca">
-      <img class="marca__emblema" src="../../assets/scala-emblema.svg" alt="">
       <img class="marca__logotipo" src="../../assets/scala-logotipo.svg" alt="Scala Grupo Musical">
     </div>
     <h1>Eucaristías matrimoniales ${AÑO}</h1>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; }
+  body {
+    width: 1200px;
+    height: 630px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(115deg, #233160 0%, #2c3c72 55%, #3a4a85 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  img { width: 720px; height: auto; }
+  p {
+    margin: 34px 0 0;
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-style: italic;
+    font-size: 34px;
+    color: #d9bf8c;
+  }
+  /* El pentagrama de la web, en oro tenue al pie */
+  .pentagrama {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 58px;
+    height: 49px;
+    background: repeating-linear-gradient(to bottom, rgba(217, 191, 140, 0.35) 0 1.5px, transparent 1.5px 12px);
+  }
+</style>
+</head>
+<body>
+  <img src="../../assets/scala-logotipo-blanco.svg" alt="Scala Grupo Musical">
+  <p>Música para eucaristías y celebraciones en Cajamarca</p>
+  <div class="pentagrama"></div>
+</body>
+</html>

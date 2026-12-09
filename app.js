@@ -75,6 +75,13 @@
   const HORAS_MIN = 1;
   const HORAS_MAX = 6;
 
+  // Las horas se piden siempre; solo en el rubro 1 multiplican la tarifa
+  const AYUDA_HORAS = {
+    1: 'Estas misas se cobran por hora.',
+    2: 'La tarifa cubre la misa. Si desea más tiempo, el director confirma el monto adicional.',
+    3: 'Nos ayuda a coordinar el costo según la duración de su evento.',
+  };
+
   /* ====================================================================== */
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
@@ -756,6 +763,9 @@
     if (cel.rubro === 3) {
       pendientes.push('En eventos sociales y conciertos el costo se coordina según sus requerimientos y puede ser igual o mayor al de una misa.');
     }
+    if (cel.rubro === 2 && estado.horas > 1) {
+      pendientes.push(`Pidió ${plural(estado.horas, 'hora', 'horas')} de música: la tarifa cubre la misa y el director confirma el monto del tiempo adicional.`);
+    }
 
     for (const m of MUSICOS) {
       const cantidad = estado.seleccion[m.id];
@@ -836,7 +846,7 @@
     l.push(`Fecha: ${estado.fecha ? fechaLegible(estado.fecha) : 'por indicar'}`);
     l.push(`Hora: ${estado.hora ? horaLegible(estado.hora) : 'por indicar'}`);
     l.push(`Lugar: ${estado.sitio.trim() ? lugarCompleto() : zona()}`);
-    if (r.cel.rubro === 1) l.push(`Duración: ${plural(r.horas, 'hora', 'horas')}`);
+    l.push(`Duración: ${plural(estado.horas, 'hora', 'horas')}`);
 
     if (r.lineas.length) {
       l.push('', 'Formación:');
@@ -925,8 +935,8 @@
       }
     }
 
-    // Duración (solo para misas por hora)
-    $('[data-duracion]').hidden = rubro !== 1;
+    // Horas de música: visibles siempre; la ayuda explica cómo influyen en el precio
+    $('[data-duracion-ayuda]').textContent = AYUDA_HORAS[rubro];
     rodarNumero($('[data-horas-valor]'), estado.horas, plural(estado.horas, 'hora', 'horas'));
     $('[data-horas="-1"]').disabled = estado.horas <= HORAS_MIN;
     $('[data-horas="1"]').disabled = estado.horas >= HORAS_MAX;
@@ -942,6 +952,7 @@
     $('[data-resumen-evento]').innerHTML =
       dato('Fecha', estado.fecha ? fechaLegible(estado.fecha) : '') +
       dato('Hora', estado.hora ? horaLegible(estado.hora) : '') +
+      dato('Duración', plural(estado.horas, 'hora', 'horas')) +
       dato('Lugar', estado.sitio.trim() ? lugarCompleto() : '');
 
     // Errores: solo después del primer intento de envío
