@@ -470,7 +470,7 @@ export function plantilla({ AÑO, WHATSAPP, DIRECTOR, MOMENTOS, FOTOS, IDIOMAS }
     <h2>Cómo enviarnos su elección</h2>
     <ol>
       <li>Llenen este documento en el celular o la computadora, o imprímanlo y escriban a mano.</li>
-      <li>Elijan una canción para cada momento de la misa. Si desean otra, anótenla en la última página.</li>
+      <li>Elijan una canción para cada momento de la Misa. Si desean otra, anótenla en la última página.</li>
       <li>Envíenlo por <strong>WhatsApp al <a href="${enlaceWhatsApp}">${telefono}</a></strong>. Si lo llenaron a mano, basta una foto clara de cada página.</li>
     </ol>
     <p class="pasos__ayuda">Para escribir desde el celular, abran el archivo con Adobe Acrobat Reader, Google Drive o la app Archivos del iPhone.</p>
@@ -489,14 +489,14 @@ export function plantilla({ AÑO, WHATSAPP, DIRECTOR, MOMENTOS, FOTOS, IDIOMAS }
 
   <section class="bloque" data-con-siguiente>
     <h2>Repertorio</h2>
-    <p class="bloque__texto">Estas son algunas de nuestras opciones para cada momento de la misa; tenemos muchas más canciones y melodías para coordinar con los novios, sus familiares y amigos. Las obras marcadas con (JCC) son composiciones de José Collantes Cubas, nuestro director.</p>
+    <p class="bloque__texto">Estas son algunas de nuestras opciones para cada momento de la Misa; tenemos muchas más canciones y melodías para coordinar con los novios, sus familiares y amigos. Las obras marcadas con (JCC) son composiciones de José Collantes Cubas, nuestro director.</p>
   </section>
 
   ${momentos}
 
   <section class="bloque" data-con-siguiente>
     <h2>Canciones durante las fotos</h2>
-    <p class="bloque__texto">Al terminar la misa, mientras se toman las fotos.</p>
+    <p class="bloque__texto">Al terminar la Misa, mientras se toman las fotos.</p>
     <ol class="fotos">${fotos}</ol>
   </section>
 

@@ -4,8 +4,8 @@
   /* ======================================================================
      DATOS DE LA PROFORMA 2026
      Para cambiar precios, celebraciones o instrumentos, edite solo esta parte.
-       r1 = Rubro 1, por hora: misas de honras, bautizos y similares
-       r2 = Rubro 2, por misa: matrimonios, aniversarios, fiestas patronales
+       r1 = Rubro 1, por hora: Misas de honras, bautizos y similares
+       r2 = Rubro 2, por Misa: matrimonios, aniversarios, fiestas patronales
        null = tarifa a coordinar
      ====================================================================== */
 
@@ -77,8 +77,8 @@
 
   // Las horas se piden siempre; solo en el rubro 1 multiplican la tarifa
   const AYUDA_HORAS = {
-    1: 'Estas misas se cobran por hora.',
-    2: 'La tarifa cubre la misa. Si desea más tiempo, el director confirma el monto adicional.',
+    1: 'Estas Misas se cobran por hora.',
+    2: 'La tarifa cubre la Misa. Si desea más tiempo, el director confirma el monto adicional.',
     3: 'Nos ayuda a coordinar el costo según la duración de su evento.',
   };
 
@@ -749,7 +749,7 @@
   function textoPrecio(m, rubro) {
     if (m.r1 == null) return 'A coordinar<small>tarifa y viaje</small>';
     const precio = rubro === 1 ? m.r1 : m.r2;
-    const unidad = rubro === 1 ? 'por hora' : rubro === 2 ? 'por misa' : 'desde';
+    const unidad = rubro === 1 ? 'por hora' : rubro === 2 ? 'por Misa' : 'desde';
     return `${dinero(precio)}<small>${m.max ? 'cada voz, ' : ''}${unidad}</small>`;
   }
 
@@ -761,10 +761,10 @@
     let total = 0;
 
     if (cel.rubro === 3) {
-      pendientes.push('En eventos sociales y conciertos el costo se coordina según sus requerimientos y puede ser igual o mayor al de una misa.');
+      pendientes.push('En eventos sociales y conciertos el costo se coordina según sus requerimientos y puede ser igual o mayor al de una Misa.');
     }
     if (cel.rubro === 2 && estado.horas > 1) {
-      pendientes.push(`Pidió ${plural(estado.horas, 'hora', 'horas')} de música: la tarifa cubre la misa y el director confirma el monto del tiempo adicional.`);
+      pendientes.push(`Pidió ${plural(estado.horas, 'hora', 'horas')} de música: la tarifa cubre la Misa y el director confirma el monto del tiempo adicional.`);
     }
 
     for (const m of MUSICOS) {
@@ -790,7 +790,7 @@
         monto: subtotal,
       });
 
-      if (m.variable) pendientes.push('La tarifa de tenor y piano puede variar según el tipo de eucaristía o evento.');
+      if (m.variable) pendientes.push('La tarifa de tenor y piano puede variar según el tipo de Eucaristía o evento.');
     }
 
     if (estado.lugar === 'fuera') {
@@ -805,7 +805,7 @@
 
   function contexto(cel) {
     if (cel.rubro === 1) return `${cel.nombre}, tarifa por hora`;
-    if (cel.rubro === 2) return `${cel.nombre}, tarifa por misa`;
+    if (cel.rubro === 2) return `${cel.nombre}, tarifa por Misa`;
     return `${cel.nombre}, monto a coordinar`;
   }
 
