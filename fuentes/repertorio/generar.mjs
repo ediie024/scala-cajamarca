@@ -95,9 +95,9 @@ for (const c of medidas.campos) {
   campo.acroField.dict.set(PDFName.of('TU'), PDFHexString.fromText(c.etiqueta));
 }
 
-pdf.setTitle(`EUCARISTÍAS matrimoniales ${datos.AÑO} | Agrupación Musical Scala`, { showInWindowTitleBar: true });
+pdf.setTitle(`Eucaristías matrimoniales ${datos.AÑO} | Agrupación Musical Scala`, { showInWindowTitleBar: true });
 pdf.setAuthor('Agrupación Musical Scala');
-pdf.setSubject('Repertorio para elegir la música de la MISA de matrimonio');
+pdf.setSubject('Repertorio para elegir la música de la Misa de matrimonio');
 pdf.setKeywords(['Scala', 'Cajamarca', 'repertorio', 'matrimonio', String(datos.AÑO)]);
 pdf.setLanguage('es-PE');
 pdf.setCreator('Agrupación Musical Scala');

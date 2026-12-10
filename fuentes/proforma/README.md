@@ -7,7 +7,7 @@ Genera `assets/proforma-scala-2026.pdf`, la proforma que se descarga desde la we
 | `proforma.html` | El texto y el diseño (dos hojas A4) |
 | `generar.mjs` | Abre la página en Chrome, comprueba que todo quepa e imprime el PDF |
 
-MISA, MISAS, EUCARISTÍA y EUCARISTÍAS van siempre en mayúsculas.
+Misa y Eucaristía van siempre con la primera letra en mayúscula (Misa, Misas, Eucaristía, Eucaristías).
 
 ## Cambiar un texto o un precio
 

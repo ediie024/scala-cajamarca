@@ -1,11 +1,11 @@
-# Repertorio para eucaristías matrimoniales (PDF rellenable)
+# Repertorio para Eucaristías matrimoniales (PDF rellenable)
 
 Genera `assets/repertorio-bodas-scala.pdf`, el documento que los novios descargan
 de la web, llenan y envían por WhatsApp.
 
 | Archivo | Qué contiene |
 |---|---|
-| `repertorio.mjs` | El año, el WhatsApp y las canciones de cada momento de la misa |
+| `repertorio.mjs` | El año, el WhatsApp y las canciones de cada momento de la Misa |
 | `plantilla.mjs` | El diseño (HTML y CSS en tamaño A4) |
 | `generar.mjs` | Arma el PDF con Chrome y le pone los campos rellenables |
 

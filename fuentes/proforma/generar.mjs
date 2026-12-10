@@ -57,7 +57,7 @@ if (pdf.getPageCount() !== info.paginas) {
 pdf.setTitle(info.titulo, { showInWindowTitleBar: true });
 pdf.setAuthor('Agrupación Musical Scala');
 pdf.setSubject('Servicios, integrantes y tarifas de la Agrupación Musical Scala');
-pdf.setKeywords(['Scala', 'Cajamarca', 'proforma', 'MISAS', 'EUCARISTÍAS']);
+pdf.setKeywords(['Scala', 'Cajamarca', 'proforma', 'Misas', 'Eucaristías']);
 pdf.setLanguage('es-PE');
 pdf.setCreator('Agrupación Musical Scala');
 pdf.setProducer('Agrupación Musical Scala');
