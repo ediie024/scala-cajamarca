@@ -3,7 +3,8 @@
 //
 //   const resultado = await conChrome(async ({ pagina, esperar }) => { ... });
 //
-// `pagina(método, parámetros)` envía un comando a la pestaña; `esperar(evento)` espera un evento suyo.
+// `pagina(método, parámetros)` envía un comando a la pestaña; `esperar(evento)` espera un evento suyo;
+// `escuchar(evento, función)` recibe cada vez que el evento se repite.
 
 import { spawn } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -12,11 +13,11 @@ import path from 'node:path';
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
-export async function conChrome(trabajo) {
+export async function conChrome(trabajo, { argumentos = [] } = {}) {
   const perfil = await mkdtemp(path.join(tmpdir(), 'scala-chrome-'));
   const chrome = spawn(
     CHROME,
-    ['--headless', '--remote-debugging-port=0', `--user-data-dir=${perfil}`, '--no-first-run', '--no-default-browser-check', 'about:blank'],
+    ['--headless', '--remote-debugging-port=0', `--user-data-dir=${perfil}`, '--no-first-run', '--no-default-browser-check', ...argumentos, 'about:blank'],
     { stdio: ['ignore', 'ignore', 'pipe'] },
   );
 
@@ -76,7 +77,11 @@ export async function conChrome(trabajo) {
     const { sessionId } = await enviar('Target.attachToTarget', { targetId, flatten: true });
     const pagina = (method, params) => enviar(method, params, sessionId);
 
-    const resultado = await trabajo({ pagina, esperar: (metodo) => esperar(sessionId, metodo) });
+    // Para eventos que llegan muchas veces (los cuadros del video)
+    const escuchar = (metodo, alRecibir) =>
+      oyentes.add((m) => m.sessionId === sessionId && m.method === metodo && alRecibir(m.params));
+
+    const resultado = await trabajo({ pagina, esperar: (metodo) => esperar(sessionId, metodo), escuchar });
     await enviar('Browser.close').catch(() => {});
     socket.close();
     return resultado;

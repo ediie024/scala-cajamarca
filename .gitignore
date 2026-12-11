@@ -4,3 +4,6 @@
 .DS_Store
 node_modules/
 fuentes/repertorio/vista-previa.html
+fuentes/video/*.mp4
+fuentes/video/*.wav
+fuentes/video/tomas/

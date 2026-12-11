@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Presentación de la página web de Scala</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@400;500&display=block" rel="stylesheet">
+<style>
+  /* Lienzo de 1920 × 1080. componer.mjs llama a __en(t) para cada cuadro: todo el movimiento
+     se calcula aquí a partir del tiempo, sin animaciones CSS, para que cada cuadro sea exacto. */
+  :root {
+    --noche: #141c3f; --azul: #233160; --azul-medio: #33457e;
+    --oro: #b8955a; --oro-claro: #d9bf8c; --niebla: #e8ebf4; --texto-suave: #b9c0da;
+    --serif: "Bodoni Moda", serif; --sans: "Jost", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--noche); }
+  body { font-family: var(--sans); color: #fff; -webkit-font-smoothing: antialiased; }
+
+  .fondo {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 900px 700px at 70% 50%, rgba(51, 69, 126, .55), transparent 70%),
+      linear-gradient(160deg, #1a2350 0%, var(--noche) 60%);
+  }
+  /* Pentagrama al pie: el cabezal avanza con el video, como en la web */
+  .pentagrama { position: absolute; left: 110px; right: 110px; bottom: 54px; height: 25px; }
+  .pentagrama i { position: absolute; left: 0; right: 0; height: 1px; background: rgba(217, 191, 140, .22); }
+  .cabezal { position: absolute; top: -6px; width: 2px; height: 37px; background: var(--oro-claro); border-radius: 1px; }
+
+  .escena { position: absolute; inset: 0; opacity: 0; }
+
+  /* Portada y cierre */
+  .tarjeta { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .tarjeta img { width: 560px; height: auto; }
+  .tarjeta h1 { font-family: var(--serif); font-weight: 500; font-size: 84px; line-height: 1.05; margin-top: 56px; letter-spacing: -.01em; }
+  .tarjeta p { font-size: 30px; color: var(--texto-suave); margin-top: 22px; }
+  .tarjeta .sitio { font-family: var(--serif); font-style: italic; font-size: 40px; color: var(--oro-claro); margin-top: 26px; }
+  .filete { width: 120px; height: 1px; background: var(--oro); margin-top: 40px; }
+
+  /* Ventana de navegador */
+  .navegador {
+    position: absolute; left: 640px; top: 140px; width: 1216px; height: 800px;
+    border-radius: 14px; overflow: hidden; background: #fff;
+    box-shadow: 0 40px 90px rgba(5, 9, 30, .55), 0 0 0 1px rgba(255, 255, 255, .08);
+  }
+  .navegador__barra { height: 40px; background: #e9ebf2; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+  .navegador__barra b { width: 12px; height: 12px; border-radius: 50%; background: #c9cdda; }
+  .navegador__direccion {
+    margin-left: 18px; flex: 1; max-width: 520px; height: 26px; border-radius: 13px; background: #fff;
+    font-size: 15px; color: #555c78; display: flex; align-items: center; padding-left: 16px;
+  }
+  .navegador video { display: block; width: 1216px; height: 760px; }
+
+  /* Teléfono */
+  .telefono {
+    position: absolute; left: 1050px; top: 93px; width: 428px; height: 894px; padding: 14px;
+    border-radius: 62px; background: #0b1029;
+    box-shadow: 0 40px 90px rgba(5, 9, 30, .6), inset 0 0 0 2px rgba(255, 255, 255, .12);
+  }
+  .telefono video { display: block; width: 400px; height: 866px; border-radius: 48px; }
+  .telefono::after {
+    content: ""; position: absolute; top: 26px; left: 50%; width: 110px; height: 30px; margin-left: -55px;
+    border-radius: 15px; background: #0b1029;
+  }
+
+  /* Textos explicativos */
+  .lado { position: absolute; left: 110px; top: 0; bottom: 0; width: 450px; }
+  .dispositivo {
+    position: absolute; top: 236px; left: 0;
+    font-family: var(--serif); font-style: italic; font-size: 30px; color: var(--oro-claro);
+  }
+  .dispositivo::after { content: ""; display: block; width: 64px; height: 1px; background: var(--oro); margin-top: 22px; }
+  .texto { position: absolute; top: 330px; left: 0; width: 450px; opacity: 0; }
+  .texto h2 { font-family: var(--serif); font-weight: 500; font-size: 54px; line-height: 1.08; letter-spacing: -.005em; }
+  .texto p { font-size: 26px; line-height: 1.5; color: var(--texto-suave); margin-top: 26px; }
+</style>
+</head>
+<body>
+  <div class="fondo"></div>
+
+  <section class="escena tarjeta" id="intro">
+    <img src="../../assets/scala-logotipo-blanco.svg" alt="">
+    <h1>Su página web</h1>
+    <p>Así la ven sus clientes, en computadora y en celular</p>
+    <div class="filete"></div>
+  </section>
+
+  <section class="escena" id="escritorio">
+    <div class="navegador">
+      <div class="navegador__barra"><b></b><b></b><b></b><span class="navegador__direccion" data-sitio></span></div>
+      <video src="tomas/escritorio.mp4" muted preload="auto"></video>
+    </div>
+  </section>
+
+  <section class="escena" id="celular">
+    <div class="telefono"><video src="tomas/celular.mp4" muted preload="auto"></video></div>
+  </section>
+
+  <div class="lado">
+    <p class="dispositivo" id="dispositivo"></p>
+    <div id="textos"></div>
+  </div>
+
+  <section class="escena tarjeta" id="cierre">
+    <img src="../../assets/scala-logotipo-blanco.svg" alt="">
+    <h1>Ya está en línea</h1>
+    <p class="sitio" data-sitio></p>
+    <p>Se abre en cualquier computadora o celular</p>
+  </section>
+
+  <div class="pentagrama"><i style="top:0"></i><i style="top:6px"></i><i style="top:12px"></i><i style="top:18px"></i><i style="top:24px"></i><span class="cabezal"></span></div>
+
+<script>
+  // Lo que explica cada sección. La clave es la marca que deja grabar.mjs.
+  const TEXTOS = {
+    escritorio: {
+      portada: ['Una portada que presenta al ensamble', 'Quiénes son, qué música hacen y dos caminos directos: calcular el presupuesto o escribir por WhatsApp.'],
+      servicios: ['Todas sus celebraciones', 'Misas, matrimonios, bautizos, honras, fiestas patronales y conciertos. Las parejas descargan aquí el repertorio de bodas.'],
+      ensamble: ['Los músicos del ensamble', 'Cada integrante con su instrumento: piano y dirección, cuerdas, vientos y voces.'],
+      calculadora: ['Presupuesto al instante', 'El cliente elige la celebración y arma la formación tocando cada instrumento. El total sale con las tarifas 2026.'],
+      resumen: ['La cotización, lista para enviar', 'Ve el detalle por músico y la manda por WhatsApp con la fecha, la hora y el lugar ya escritos.'],
+      contacto: ['Contacto a un clic', 'WhatsApp, llamada, correo y Facebook, junto con la proforma 2026 en PDF.'],
+    },
+    celular: {
+      portada: ['Hecha también para el celular', 'Muchos clientes llegarán desde el teléfono, por WhatsApp o Facebook. Todo se lee bien y se usa con el dedo.'],
+      calculadora: ['La calculadora, con el dedo', 'Basta tocar la celebración y la formación para ver el monto.'],
+      barra: ['El total siempre a la vista', 'Una barra fija abajo muestra el total mientras el cliente recorre la página.'],
+      contacto: ['Escribir o llamar sin buscar el número', 'Los botones abren WhatsApp o el teléfono directamente.'],
+    },
+  };
+  const NOMBRE = { escritorio: 'En computadora', celular: 'En celular' };
+
+  const INTRO = 5, CRUCE = 0.8, CIERRE = 6;
+  let plan;
+
+  const $ = (s) => document.querySelector(s);
+  const limitar = (x) => Math.max(0, Math.min(1, x));
+  const salida = (t) => 1 - Math.pow(1 - t, 4);            // entra rápido y se posa
+  const entrada = (t0, dura, t) => salida(limitar((t - t0) / dura));
+
+  window.__preparar = async ({ tomas, sitio }) => {
+    document.querySelectorAll('[data-sitio]').forEach((el) => { el.textContent = sitio; });
+    const iE = INTRO, fE = iE + tomas.escritorio.duracion;
+    const iC = fE - CRUCE, fC = iC + tomas.celular.duracion;
+    plan = {
+      total: fC + CIERRE,
+      tramos: { escritorio: [iE, fE], celular: [iC, fC] },
+      textos: [],
+    };
+    for (const disp of ['escritorio', 'celular']) {
+      const [ini, fin] = plan.tramos[disp];
+      const marcas = tomas[disp].marcas;
+      marcas.forEach((m, i) => {
+        const [titulo, cuerpo] = TEXTOS[disp][m.seccion];
+        const el = document.createElement('div');
+        el.className = 'texto';
+        el.innerHTML = '<h2></h2><p></p>';
+        el.querySelector('h2').textContent = titulo;
+        el.querySelector('p').textContent = cuerpo;
+        $('#textos').append(el);
+        // El primer texto del celular espera a que salga el último de la computadora
+        const desde = ini + m.t + (i > 0 ? 0.15 : disp === 'celular' ? 0.9 : 0.4);
+        const hasta = i + 1 < marcas.length ? ini + marcas[i + 1].t + 0.15 : fin - (disp === 'escritorio' ? CRUCE + 0.1 : 0);
+        plan.textos.push({ el, disp, desde, hasta });
+      });
+    }
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((img) => img.decode()));
+    for (const v of document.querySelectorAll('video')) {
+      if (v.readyState < 2) await new Promise((r, x) => { v.onloadeddata = r; v.onerror = () => x(new Error('No carga ' + v.src)); });
+    }
+    if (!document.fonts.check('40px "Bodoni Moda"') || !document.fonts.check('20px "Jost"')) throw new Error('No cargaron las fuentes');
+    return plan.total;
+  };
+
+  async function mostrarVideo(video, t) {
+    const objetivo = Math.min(Math.max(0, t), video.duration - 0.02);
+    if (Math.abs(video.currentTime - objetivo) < 0.001) return;
+    const listo = new Promise((r) => {
+      const tope = setTimeout(r, 1500);
+      video.requestVideoFrameCallback(() => { clearTimeout(tope); r(); });
+    });
+    video.currentTime = objetivo;
+    await listo;
+  }
+
+  window.__en = async (t) => {
+    const { total, tramos } = plan;
+
+    // Portada y cierre
+    const intro = 1 - limitar((t - (INTRO - 0.7)) / 0.7);
+    $('#intro').style.opacity = Math.min(entrada(0.2, 1, t), intro);
+    $('#intro').style.transform = `translateY(${(1 - entrada(0.2, 1.2, t)) * 24}px)`;
+    const iCierre = total - CIERRE;
+    $('#cierre').style.opacity = entrada(iCierre + 0.3, 0.9, t) * (1 - limitar((t - (total - 0.8)) / 0.8));
+    $('#cierre').style.transform = `translateY(${(1 - entrada(iCierre + 0.3, 1.1, t)) * 24}px)`;
+
+    // Dispositivos: entran subiendo, salen bajando y apagándose
+    const tareas = [];
+    for (const disp of ['escritorio', 'celular']) {
+      const [ini, fin] = tramos[disp];
+      const ve = entrada(ini - 0.6, 0.9, t);
+      const sale = limitar((t - (fin - 0.5)) / 0.7);
+      const escena = $('#' + disp);
+      escena.style.opacity = ve * (1 - sale);
+      escena.style.transform = `translateY(${(1 - ve) * 50 + sale * 30}px) scale(${1 - sale * 0.03})`;
+      if (t > ini - 0.7 && t < fin + 0.3) tareas.push(mostrarVideo($('#' + disp + ' video'), t - ini));
+    }
+
+    // Etiqueta del dispositivo
+    const actual = t < tramos.celular[0] + 0.4 ? 'escritorio' : 'celular';
+    const etiqueta = $('#dispositivo');
+    if (etiqueta.textContent !== NOMBRE[actual]) etiqueta.textContent = NOMBRE[actual];
+    const cambio = tramos.celular[0] + 0.4;
+    const vEtiqueta = Math.min(
+      entrada(tramos.escritorio[0] + 0.2, 0.7, t),
+      t < cambio ? 1 - limitar((t - (cambio - 0.4)) / 0.4) : entrada(cambio, 0.6, t),
+      1 - limitar((t - (tramos.celular[1] - 0.3)) / 0.5),
+    );
+    etiqueta.style.opacity = vEtiqueta;
+
+    // Textos: cada uno entra subiendo y sale apagándose cuando llega el siguiente
+    for (const { el, desde, hasta } of plan.textos) {
+      const v = entrada(desde, 0.7, t);
+      const s = limitar((t - hasta + 0.35) / 0.35);
+      el.style.opacity = v * (1 - s);
+      el.style.transform = `translateY(${(1 - v) * 22 - s * 10}px)`;
+    }
+
+    $('.cabezal').style.left = `${(t / total) * 100}%`;
+
+    await Promise.all(tareas);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return true;
+  };
+</script>
+</body>
+</html>
